@@ -1,0 +1,364 @@
+[
+ {
+  "n": 1,
+  "slug": "ripple-grid",
+  "title": "Ripple Grid",
+  "blurb": "A field of points that remembers every place you touched it.",
+  "tags": [
+   "canvas",
+   "interaction"
+  ],
+  "pal": [
+   "#0A0D12",
+   "#E9EDF2",
+   "#5CE1E6",
+   "#FF6B4A"
+  ],
+  "pair": "gs",
+  "chrome": "bar"
+ },
+ {
+  "n": 2,
+  "slug": "boids",
+  "title": "Boids",
+  "blurb": "Three rules and a cursor. The flock has no leader and no memory.",
+  "tags": [
+   "canvas",
+   "simulation"
+  ],
+  "pal": [
+   "#070A0E",
+   "#DCE7F2",
+   "#7BE0AD",
+   "#FFB86B"
+  ],
+  "pair": "sm",
+  "chrome": "corner"
+ },
+ {
+  "n": 3,
+  "slug": "life",
+  "title": "Life, Painted",
+  "blurb": "Conway’s rules at your fingertips. Draw cells and watch them fight for air.",
+  "tags": [
+   "canvas",
+   "cellular"
+  ],
+  "pal": [
+   "#12100C",
+   "#F2E9D8",
+   "#D8A657",
+   "#7C9A6D"
+  ],
+  "pair": "ms",
+  "chrome": "bar"
+ },
+ {
+  "n": 4,
+  "slug": "sort-race",
+  "title": "Sort Race",
+  "blurb": "Four algorithms, one array. Click anywhere to reshuffle and restart the race.",
+  "tags": [
+   "canvas",
+   "algorithm"
+  ],
+  "pal": [
+   "#0B0F14",
+   "#E6EDF3",
+   "#4EC9B0",
+   "#F07178"
+  ],
+  "pair": "gs",
+  "chrome": "corner"
+ },
+ {
+  "n": 5,
+  "slug": "double-pendulum",
+  "title": "Double Pendulum",
+  "blurb": "Two arms, four initial conditions, no hope of predicting the fifth second. Drag to throw it.",
+  "tags": [
+   "canvas",
+   "physics"
+  ],
+  "pal": [
+   "#0D0B10",
+   "#EFE7F5",
+   "#B58CFF",
+   "#FFC46B"
+  ],
+  "pair": "sg",
+  "chrome": "side"
+ },
+ {
+  "n": 6,
+  "slug": "lissajous",
+  "title": "Lissajous",
+  "blurb": "Two sine waves crossed at a ratio. Move the cursor to bend the curve in real time.",
+  "tags": [
+   "canvas",
+   "math"
+  ],
+  "pal": [
+   "#0A0A0A",
+   "#F5F0E6",
+   "#FF7A45",
+   "#3FD0C9"
+  ],
+  "pair": "gs",
+  "chrome": "bar"
+ },
+ {
+  "n": 7,
+  "slug": "marquee-wave",
+  "title": "Marquee Wave",
+  "blurb": "Twelve lines of type, one travelling sine. Poke it and the phase scatters.",
+  "tags": [
+   "canvas",
+   "type"
+  ],
+  "pal": [
+   "#111013",
+   "#F7F3EC",
+   "#FFD166",
+   "#EF476F"
+  ],
+  "pair": "ms",
+  "chrome": "side"
+ },
+ {
+  "n": 8,
+  "slug": "sand",
+  "title": "Pour",
+  "blurb": "Hold to pour grain. It piles, it slides, it finds the lowest point.",
+  "tags": [
+   "canvas",
+   "physics",
+   "toy"
+  ],
+  "pal": [
+   "#0E0C0A",
+   "#F0E6D2",
+   "#E0A458",
+   "#6C8CBF"
+  ],
+  "pair": "sg",
+  "chrome": "corner"
+ },
+ {
+  "n": 9,
+  "slug": "voronoi",
+  "title": "Territory",
+  "blurb": "Forty seeds, one crystal. Every pixel belongs to whoever is nearest.",
+  "tags": [
+   "canvas",
+   "math"
+  ],
+  "pal": [
+   "#08090C",
+   "#E6E9F0",
+   "#8B5CF6",
+   "#22D3EE"
+  ],
+  "pair": "gs",
+  "chrome": "bar"
+ },
+ {
+  "n": 10,
+  "slug": "metronomes",
+  "title": "Metronomes",
+  "blurb": "Twenty-four pendulums, phase-offset by a hair. They sync, then drift apart, then sync again.",
+  "tags": [
+   "canvas",
+   "physics"
+  ],
+  "pal": [
+   "#0B0D10",
+   "#DCE3EA",
+   "#F5A623",
+   "#5AC8FA"
+  ],
+  "pair": "ms",
+  "chrome": "side"
+ },
+ {
+  "n": 11,
+  "slug": "reaction-diffusion",
+  "title": "Reaction Diffusion",
+  "blurb": "Two chemicals, one equation. Feed and kill until it grows teeth. Drag to seed it.",
+  "tags": [
+   "canvas",
+   "simulation"
+  ],
+  "pal": [
+   "#07080A",
+   "#E8E6E1",
+   "#4ADE80",
+   "#0EA5E9"
+  ],
+  "pair": "gs",
+  "chrome": "corner"
+ },
+ {
+  "n": 12,
+  "slug": "physarum",
+  "title": "Slime Mould",
+  "blurb": "Sixty thousand particles follow a smell. The network is the path they all agreed on.",
+  "tags": [
+   "canvas",
+   "simulation"
+  ],
+  "pal": [
+   "#060708",
+   "#F1EDE4",
+   "#FDE68A",
+   "#FB7185"
+  ],
+  "pair": "sm",
+  "chrome": "bar"
+ },
+ {
+  "n": 13,
+  "slug": "fireworks",
+  "title": "Fireworks",
+  "blurb": "Click to send one up. It decides what it becomes on the way down.",
+  "tags": [
+   "canvas",
+   "toy",
+   "physics"
+  ],
+  "pal": [
+   "#05060A",
+   "#F5F0E8",
+   "#FFB347",
+   "#FF5D8F"
+  ],
+  "pair": "gs",
+  "chrome": "bar"
+ },
+ {
+  "n": 14,
+  "slug": "breakout",
+  "title": "Breakout",
+  "blurb": "A paddle, a ball and thirty-six bricks. Move to aim, click to relaunch.",
+  "tags": [
+   "game",
+   "canvas"
+  ],
+  "pal": [
+   "#0A0F14",
+   "#E8F1F2",
+   "#F2C14E",
+   "#4ECDC4"
+  ],
+  "pair": "mono",
+  "chrome": "corner"
+ },
+ {
+  "n": 15,
+  "slug": "snake",
+  "title": "Snake, Slower",
+  "blurb": "Arrow keys or swipe. It speeds up, then it does not. Ten apples is a good run.",
+  "tags": [
+   "game",
+   "canvas"
+  ],
+  "pal": [
+   "#0D1210",
+   "#E4F0E8",
+   "#7CE38B",
+   "#F4A261"
+  ],
+  "pair": "ms",
+  "chrome": "bar"
+ },
+ {
+  "n": 16,
+  "slug": "memory",
+  "title": "Memory",
+  "blurb": "Sixteen tiles, eight pairs. Every miss stays visible so you can see yourself thinking.",
+  "tags": [
+   "game",
+   "canvas"
+  ],
+  "pal": [
+   "#141019",
+   "#F3EAF7",
+   "#C084FC",
+   "#FBBF24"
+  ],
+  "pair": "gs",
+  "chrome": "corner"
+ },
+ {
+  "n": 17,
+  "slug": "simon",
+  "title": "Four Lights",
+  "blurb": "A sequence you have to hold in your head. It grows by one each round and never forgives.",
+  "tags": [
+   "game",
+   "canvas"
+  ],
+  "pal": [
+   "#0A0A0C",
+   "#EDEDF0",
+   "#EF4444",
+   "#38BDF8"
+  ],
+  "pair": "ms",
+  "chrome": "side"
+ },
+ {
+  "n": 18,
+  "slug": "asteroids",
+  "title": "Driftfield",
+  "blurb": "The ship follows your cursor and never stops drifting. Rocks split when you shoot.",
+  "tags": [
+   "game",
+   "canvas"
+  ],
+  "pal": [
+   "#04060B",
+   "#DCE6F5",
+   "#F97316",
+   "#6366F1"
+  ],
+  "pair": "gs",
+  "chrome": "bar"
+ },
+ {
+  "n": 19,
+  "slug": "starfield",
+  "title": "Warp",
+  "blurb": "Hold the pointer down and the field stretches. Everything in front of you gets faster with depth.",
+  "tags": [
+   "canvas",
+   "space"
+  ],
+  "pal": [
+   "#03040A",
+   "#E7ECF5",
+   "#A78BFA",
+   "#F472B6"
+  ],
+  "pair": "ms",
+  "chrome": "corner"
+ },
+ {
+  "n": 20,
+  "slug": "rain-glass",
+  "title": "Rain on Glass",
+  "blurb": "Droplets accumulate, merge and run. Move the cursor to drag them downhill.",
+  "tags": [
+   "canvas",
+   "weather"
+  ],
+  "pal": [
+   "#0B1116",
+   "#CFE3F0",
+   "#7DD3FC",
+   "#F8FAFC"
+  ],
+  "pair": "sm",
+  "chrome": "side"
+ }
+]

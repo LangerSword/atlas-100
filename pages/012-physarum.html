@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slime Mould — Atlas 012</title>
+<meta name="description" content="Sixty thousand particles follow a smell. The network is the path they all agreed on.">
+<link rel="stylesheet" href="../assets/fonts.css">
+<style>
+:root{
+  --bg:#060708; --fg:#F1EDE4; --a:#FDE68A; --b:#FB7185;
+  --f:"Instrument Sans",system-ui,sans-serif;
+  --hair:color-mix(in srgb, var(--fg) 16%, transparent);
+  --dim:color-mix(in srgb, var(--fg) 48%, transparent);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--f);overflow:hidden;cursor:crosshair;-webkit-font-smoothing:antialiased}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hud{position:fixed;z-index:6;display:flex;gap:18px;pointer-events:none}
+.hud h1{font-size:13px;font-weight:500;letter-spacing:-.01em}
+.hud p{font-size:11.5px;line-height:1.45;color:var(--dim);max-width:34ch}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+.tags span{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;padding:3px 6px;border:1px solid var(--hair);color:var(--dim);border-radius:3px}
+.nv{position:fixed;z-index:7;display:flex;gap:12px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase}
+.nv a{color:var(--dim);text-decoration:none;padding:5px 8px;border:1px solid transparent;border-radius:4px;transition:color .5s var(--ease),border-color .5s var(--ease)}
+.nv a:hover{color:var(--fg);border-color:var(--hair)}
+/* bar */
+.hud--bar{top:0;left:0;right:0;padding:16px 20px;align-items:flex-start;justify-content:space-between;gap:30px}
+.hud--bar .hud__l{display:flex;align-items:center;gap:11px}
+.hud--bar .dot{width:6px;height:6px;border-radius:50%;background:var(--a);box-shadow:0 0 12px 1px var(--a)}
+.hud--bar .n{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9px;letter-spacing:.2em;color:var(--dim)}
+.hud--bar .hud__r p{text-align:right;margin-left:auto}
+.hud--bar ~ .nv{left:20px;bottom:16px}
+/* corner */
+.hud--corner{left:22px;bottom:56px;flex-direction:column;gap:6px;max-width:min(340px,62vw)}
+.hud--corner .hud__n{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9px;letter-spacing:.24em;color:var(--a)}
+.hud--corner h1{font-size:19px;letter-spacing:-.02em}
+.hud--corner .nv{position:fixed}
+.hud--corner ~ .nv{right:20px;bottom:16px}
+/* side */
+.hud--side{left:0;top:0;bottom:0;padding:18px 12px;align-items:center;justify-content:space-between;flex-direction:column}
+.hud--side .side__label{writing-mode:vertical-rl;transform:rotate(180deg);font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--dim)}
+.hud--side .side__n{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9px;letter-spacing:.2em;color:var(--a)}
+.hud--foot{right:22px;bottom:52px;flex-direction:column;align-items:flex-end;text-align:right;gap:0;max-width:min(360px,58vw)}
+.hud--side ~ .nv{left:44px;bottom:18px}
+@media (max-width:640px){
+  .hud--corner,.hud--foot{max-width:calc(100% - 44px)}
+  .hud--bar .hud__r{display:none}
+  .hud p{font-size:11px}
+}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<header class="hud hud--bar">
+      <div class="hud__l"><span class="dot"></span><h1>Slime Mould</h1><span class="n">012</span></div>
+      <div class="hud__r"><p>Sixty thousand particles follow a smell. The network is the path they all agreed on.</p></div>
+    </header><nav class="nv" aria-label="atlas navigation">
+      <a href="011-reaction-diffusion.html" rel="prev">‹ 011</a>
+      <a href="../index.html" rel="index">atlas</a>
+      <a href="013-fireworks.html" rel="next">013 ›</a>
+    </nav>
+<script>
+(() => {
+const cv = document.getElementById('c'), ctx = cv.getContext('2d', { alpha: false });
+let W = 0, H = 0, dpr = Math.min(2, window.devicePixelRatio || 1);
+const P = { x: -9e3, y: -9e3, px: -9e3, py: -9e3, down: false, moved: false };
+const rnd = (a = 1, b = 0) => b + Math.random() * (a - b);
+const cl = (v, a, b) => (v < a ? a : v > b ? b : v);
+const lerp = (a, b, t) => a + (b - a) * t;
+const hex = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+const rgba = (h, al) => { const [r, g, b] = hex(h); return `rgba(${r},${g},${b},${al})`; };
+const TAU = Math.PI * 2;
+window.addEventListener('resize', () => { size(); if (window.__rs) window.__rs(); });
+window.addEventListener('pointermove', (ev) => { P.x = ev.clientX; P.y = ev.clientY; P.moved = true; if (window.__pm) window.__pm(ev); }, { passive: true });
+window.addEventListener('pointerdown', (ev) => { P.x = ev.clientX; P.y = ev.clientY; P.down = true; if (window.__pd) window.__pd(ev); }, { passive: true });
+window.addEventListener('pointerup', () => { P.down = false; if (window.__pu) window.__pu(); });
+function size() {
+  W = cv.clientWidth; H = cv.clientHeight;
+  cv.width = Math.floor(W * dpr); cv.height = Math.floor(H * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+size();
+
+let N = 0, px = null, py = null, pa = null, tx = null, tw = 0, th = 0, oc = null, off = null, img = null;
+function mk() {
+  tw = Math.max(120, Math.floor(W / 3)); th = Math.max(80, Math.floor(H / 3));
+  off = document.createElement('canvas'); off.width = tw; off.height = th; oc = off.getContext('2d');
+  img = oc.createImageData(tw, th);
+  for (let i = 0; i < img.data.length; i += 4) { img.data[i] = 6; img.data[i + 1] = 7; img.data[i + 2] = 8; img.data[i + 3] = 255; }
+  oc.putImageData(img, 0, 0);
+  N = 14000; px = new Float32Array(N); py = new Float32Array(N); pa = new Float32Array(N);
+  for (let i = 0; i < N; i++) { px[i] = rnd(tw); py[i] = rnd(th); pa[i] = rnd(TAU); }
+}
+__init = mk; __rs = mk;
+function sample(x, y) {
+  const ix = Math.floor(x), iy = Math.floor(y);
+  if (ix < 0 || iy < 0 || ix >= tw || iy >= th) return 0;
+  return img.data[(iy * tw + ix) * 4];
+}
+function draw(t, dt) {
+  const ang = 0.6, sense = 9, step = 1.1;
+  for (let i = 0; i < N; i++) {
+    let a = pa[i];
+    const afl = sample(px[i] + Math.cos(a - ang) * sense, py[i] + Math.sin(a - ang) * sense);
+    const af = sample(px[i] + Math.cos(a) * sense, py[i] + Math.sin(a) * sense);
+    const afr = sample(px[i] + Math.cos(a + ang) * sense, py[i] + Math.sin(a + ang) * sense);
+    if (af > afl && af > afr) { /* straight on */ }
+    else if (af < afl && afl > afr) a -= ang * 1.1;
+    else if (afr > afl) a += ang * 1.1;
+    else a += rnd(0.9, -0.9);
+    if (P.moved) {
+      const dx = P.x / 3 - px[i], dy = P.y / 3 - py[i], d = Math.hypot(dx, dy);
+      if (d < 40) a = lerp(a, Math.atan2(dy, dx), 0.25);
+    }
+    pa[i] = a;
+    px[i] += Math.cos(a) * step; py[i] += Math.sin(a) * step;
+    if (px[i] < 0) px[i] = tw - 1; if (px[i] >= tw) px[i] = 0;
+    if (py[i] < 0) py[i] = th - 1; if (py[i] >= th) py[i] = 0;
+    const k = ((py[i] | 0) * tw + (px[i] | 0)) * 4;
+    img.data[k] = Math.min(255, img.data[k] + 12);
+    img.data[k + 1] = Math.min(255, img.data[k + 1] + 26);
+    img.data[k + 2] = Math.min(255, img.data[k + 2] + 6);
+  }
+  oc.putImageData(img, 0, 0);
+  ctx.fillStyle = '#060708'; ctx.fillRect(0, 0, W, H);
+  ctx.globalAlpha = 0.94; ctx.drawImage(off, 0, 0, W, H); ctx.globalAlpha = 1;
+  const k2 = img.data.length;
+  for (let i = 0; i < k2; i += 4) { img.data[i] *= 0.992; img.data[i + 1] *= 0.992; img.data[i + 2] *= 0.992; }
+}
+if (window.__init) window.__init();
+let last = performance.now(), t0 = last;
+function frame(now) {
+  const t = (now - t0) / 1000, dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+  draw(t, dt);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

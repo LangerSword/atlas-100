@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reaction Diffusion — Atlas 011</title>
+<meta name="description" content="Two chemicals, one equation. Feed and kill until it grows teeth. Drag to seed it.">
+<link rel="stylesheet" href="../assets/fonts.css">
+<style>
+:root{
+  --bg:#07080A; --fg:#E8E6E1; --a:#4ADE80; --b:#0EA5E9;
+  --f:"Space Grotesk",system-ui,sans-serif;
+  --hair:color-mix(in srgb, var(--fg) 16%, transparent);
+  --dim:color-mix(in srgb, var(--fg) 48%, transparent);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--f);overflow:hidden;cursor:crosshair;-webkit-font-smoothing:antialiased}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hud{position:fixed;z-index:6;display:flex;gap:18px;pointer-events:none}
+.hud h1{font-size:13px;font-weight:500;letter-spacing:-.01em}
+.hud p{font-size:11.5px;line-height:1.45;color:var(--dim);max-width:34ch}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+.tags span{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;padding:3px 6px;border:1px solid var(--hair);color:var(--dim);border-radius:3px}
+.nv{position:fixed;z-index:7;display:flex;gap:12px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase}
+.nv a{color:var(--dim);text-decoration:none;padding:5px 8px;border:1px solid transparent;border-radius:4px;transition:color .5s var(--ease),border-color .5s var(--ease)}
+.nv a:hover{color:var(--fg);border-color:var(--hair)}
+/* bar */
+.hud--bar{top:0;left:0;right:0;padding:16px 20px;align-items:flex-start;justify-content:space-between;gap:30px}
+.hud--bar .hud__l{display:flex;align-items:center;gap:11px}
+.hud--bar .dot{width:6px;height:6px;border-radius:50%;background:var(--a);box-shadow:0 0 12px 1px var(--a)}
+.hud--bar .n{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9px;letter-spacing:.2em;color:var(--dim)}
+.hud--bar .hud__r p{text-align:right;margin-left:auto}
+.hud--bar ~ .nv{left:20px;bottom:16px}
+/* corner */
+.hud--corner{left:22px;bottom:56px;flex-direction:column;gap:6px;max-width:min(340px,62vw)}
+.hud--corner .hud__n{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9px;letter-spacing:.24em;color:var(--a)}
+.hud--corner h1{font-size:19px;letter-spacing:-.02em}
+.hud--corner .nv{position:fixed}
+.hud--corner ~ .nv{right:20px;bottom:16px}
+/* side */
+.hud--side{left:0;top:0;bottom:0;padding:18px 12px;align-items:center;justify-content:space-between;flex-direction:column}
+.hud--side .side__label{writing-mode:vertical-rl;transform:rotate(180deg);font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--dim)}
+.hud--side .side__n{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9px;letter-spacing:.2em;color:var(--a)}
+.hud--foot{right:22px;bottom:52px;flex-direction:column;align-items:flex-end;text-align:right;gap:0;max-width:min(360px,58vw)}
+.hud--side ~ .nv{left:44px;bottom:18px}
+@media (max-width:640px){
+  .hud--corner,.hud--foot{max-width:calc(100% - 44px)}
+  .hud--bar .hud__r{display:none}
+  .hud p{font-size:11px}
+}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<header class="hud hud--corner">
+      <div class="hud__n">011</div>
+      <div class="hud__t"><h1>Reaction Diffusion</h1><p>Two chemicals, one equation. Feed and kill until it grows teeth. Drag to seed it.</p><div class="tags"><span>canvas</span><span>simulation</span></div></div>
+    </header><nav class="nv" aria-label="atlas navigation">
+      <a href="010-metronomes.html" rel="prev">‹ 010</a>
+      <a href="../index.html" rel="index">atlas</a>
+      <a href="012-physarum.html" rel="next">012 ›</a>
+    </nav>
+<script>
+(() => {
+const cv = document.getElementById('c'), ctx = cv.getContext('2d', { alpha: false });
+let W = 0, H = 0, dpr = Math.min(2, window.devicePixelRatio || 1);
+const P = { x: -9e3, y: -9e3, px: -9e3, py: -9e3, down: false, moved: false };
+const rnd = (a = 1, b = 0) => b + Math.random() * (a - b);
+const cl = (v, a, b) => (v < a ? a : v > b ? b : v);
+const lerp = (a, b, t) => a + (b - a) * t;
+const hex = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+const rgba = (h, al) => { const [r, g, b] = hex(h); return `rgba(${r},${g},${b},${al})`; };
+const TAU = Math.PI * 2;
+window.addEventListener('resize', () => { size(); if (window.__rs) window.__rs(); });
+window.addEventListener('pointermove', (ev) => { P.x = ev.clientX; P.y = ev.clientY; P.moved = true; if (window.__pm) window.__pm(ev); }, { passive: true });
+window.addEventListener('pointerdown', (ev) => { P.x = ev.clientX; P.y = ev.clientY; P.down = true; if (window.__pd) window.__pd(ev); }, { passive: true });
+window.addEventListener('pointerup', () => { P.down = false; if (window.__pu) window.__pu(); });
+function size() {
+  W = cv.clientWidth; H = cv.clientHeight;
+  cv.width = Math.floor(W * dpr); cv.height = Math.floor(H * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+size();
+
+let gw = 0, gh = 0, a = null, b = null, nx = null, ny = null, img = null, oc = null, off = null;
+const DA = 1, DB = 0.5, F = 0.036, K = 0.062;
+function mk() {
+  gw = Math.max(60, Math.floor(W / 4)); gh = Math.max(40, Math.floor(H / 4));
+  a = new Float32Array(gw * gh).fill(1); b = new Float32Array(gw * gh);
+  off = document.createElement('canvas'); off.width = gw; off.height = gh; oc = off.getContext('2d');
+  img = oc.createImageData(gw, gh);
+  for (let i = 0; i < 2200; i++) { const x = Math.floor(rnd(gw)), y = Math.floor(rnd(gh)); b[y * gw + x] = 1; }
+}
+__init = mk; __rs = mk;
+__pd = function () {
+  const cx = Math.floor((P.x / W) * gw), cy = Math.floor((P.y / H) * gh);
+  for (let j = -6; j <= 6; j++) for (let i = -6; i <= 6; i++) {
+    const x = cx + i, y = cy + j;
+    if (x >= 0 && y >= 0 && x < gw && y < gh && i * i + j * j < 36) b[y * gw + x] = 1;
+  }
+};
+function draw(t, dt) {
+  const steps = 6;
+  for (let s = 0; s < steps; s++) {
+    for (let y = 1; y < gh - 1; y++) for (let x = 1; x < gw - 1; x++) {
+      const i = y * gw + x;
+      let la = 0, lb = 0;
+      for (let j = -1; j <= 1; j++) for (let k = -1; k <= 1; k++) {
+        const w = (k === 0 && j === 0) ? -1 : (k === 0 || j === 0) ? 0.2 : 0.05;
+        la += a[i + j * gw + k] * w; lb += b[i + j * gw + k] * w;
+      }
+      const av = a[i], bv = b[i];
+      const r = av * bv * bv;
+      a[i] = av + (DA * la - r + F * (1 - av));
+      b[i] = bv + (DB * lb + r - (K + F) * bv);
+    }
+  }
+  for (let i = 0; i < gw * gh; i++) {
+    const v = cl(a[i] - b[i], 0, 1);
+    const k = i * 4;
+    img.data[k] = Math.round(20 + v * 40);
+    img.data[k + 1] = Math.round(30 + v * 210);
+    img.data[k + 2] = Math.round(40 + v * 140);
+    img.data[k + 3] = 255;
+  }
+  oc.putImageData(img, 0, 0);
+  ctx.imageSmoothingEnabled = true;
+  ctx.drawImage(off, 0, 0, W, H);
+}
+if (window.__init) window.__init();
+let last = performance.now(), t0 = last;
+function frame(now) {
+  const t = (now - t0) / 1000, dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+  draw(t, dt);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

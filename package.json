@@ -1,0 +1,14 @@
+{
+  "name": "atlas-100",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "verify": "node src/verify.mjs",
+    "lint": "node src/lint.mjs",
+    "thumbs": "node src/verify.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.49.0"
+  }
+}
