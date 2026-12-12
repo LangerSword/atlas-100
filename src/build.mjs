@@ -60,6 +60,16 @@ function chrome(e, n) {
       <div class="hud__t"><h1>${esc(e.title)}</h1><p>${esc(e.blurb)}</p><div class="tags">${tags}</div></div>
     </header>${n.html}`;
   }
+  if (e.chrome === 'poster') {
+    return `<header class="hud hud--poster">
+      <span class="hud__n">${String(e.n).padStart(3, '0')}</span>
+      <h1>${esc(e.title)}</h1>
+    </header>${n.html}`;
+  }
+  if (e.chrome === 'ticker') {
+    const line = `${esc(e.title)} &nbsp;&middot;&nbsp; ${esc(e.blurb)} &nbsp;&middot;&nbsp; `;
+    return `<header class="hud hud--ticker"><div class="tk">${'<span>' + line + '</span>'.repeat(6)}</div></header>${n.html}`;
+  }
   if (e.chrome === 'side') {
     return `<header class="hud hud--side">
       <div class="side__label">${esc(e.title)}</div>
@@ -115,6 +125,31 @@ body.touched .hint{opacity:0;transform:translateX(-50%) translateY(6px)}
   opacity:0;transition:opacity .5s var(--ease)}
 body.paused .pause{opacity:1}
 body.bare .hud,body.bare .nv,body.bare .inst,body.bare .hint{opacity:0}
+/* optional per-page treatments */
+.fx{position:fixed;inset:0;pointer-events:none;z-index:4}
+.fx--grain{opacity:.055;mix-blend-mode:screen;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-size:160px 160px}
+.fx--scan{opacity:.22;background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0 2px,rgba(0,0,0,.55) 2px 3px)}
+.fx--frame{border:1px solid var(--hair);inset:14px}
+.fx--vignette{background:radial-gradient(120% 100% at 50% 45%,transparent 45%,rgba(0,0,0,.62) 100%)}
+/* poster chrome */
+.hud--poster{left:0;top:0;bottom:0;padding:26px 18px;flex-direction:column;justify-content:space-between;align-items:center;gap:0}
+.hud--poster .hud__n{font-family:${FONTS.mono};font-size:10px;letter-spacing:.3em;color:var(--a)}
+.hud--poster h1{writing-mode:vertical-rl;font-family:${FONTS.serif};font-weight:400;
+  font-size:clamp(26px,4.4vw,52px);line-height:1;letter-spacing:-.01em;color:var(--fg)}
+.hud--poster ~ .nv{left:20px;bottom:16px}
+/* ticker chrome */
+.hud--ticker{left:0;right:0;bottom:0;height:34px;align-items:center;overflow:hidden;
+  background:color-mix(in srgb, var(--bg) 92%, transparent);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  border-top:1px solid var(--hair);font-family:${FONTS.mono};font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--dim)}
+.hud--ticker .tk{display:flex;gap:44px;white-space:nowrap;animation:tk 34s linear infinite}
+.hud--ticker b{color:var(--fg);font-weight:400}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.hud--ticker ~ .nv{right:20px;top:16px}
+.hud--ticker ~ .inst{bottom:48px}
+.hud--ticker ~ .hint{bottom:52px}
 @media (max-width:640px){.inst{display:none}.hint{bottom:56px;font-size:8.5px}}
 /* bar */
 .hud--bar{top:0;left:0;right:0;padding:16px 20px;align-items:flex-start;justify-content:space-between;gap:30px}
@@ -156,6 +191,7 @@ function shell2d(e) {
 </head>
 <body>
 <canvas id="c"></canvas>
+${(e.look || []).map((f) => `<div class="fx fx--${f}" aria-hidden="true"></div>`).join('')}
 ${chrome(e, n)}
 <div class="hint">
   <s></s><span>${hintFor(e)}</span><s></s>
@@ -220,6 +256,7 @@ function shell3d(e) {
 </head>
 <body>
 <canvas id="c"></canvas>
+${(e.look || []).map((f) => `<div class="fx fx--${f}" aria-hidden="true"></div>`).join('')}
 ${chrome(e, n)}
 <div class="hint">
   <s></s><span>${hintFor(e)}</span><s></s>
@@ -230,7 +267,7 @@ ${chrome(e, n)}
 <script>
 (() => {
 const cv = document.getElementById('c');
-const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 200);
