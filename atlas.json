@@ -51,7 +51,7 @@
    "#7C9A6D"
   ],
   "pair": "ms",
-  "chrome": "bar"
+  "chrome": "ticker"
  },
  {
   "n": 4,
@@ -105,7 +105,7 @@
    "#3FD0C9"
   ],
   "pair": "gs",
-  "chrome": "bar"
+  "chrome": "poster"
  },
  {
   "n": 7,
@@ -341,7 +341,7 @@
    "#F472B6"
   ],
   "pair": "ms",
-  "chrome": "corner"
+  "chrome": "poster"
  },
  {
   "n": 20,
@@ -360,5 +360,1500 @@
   ],
   "pair": "sm",
   "chrome": "side"
+ },
+ {
+  "n": 21,
+  "slug": "drawn-wave",
+  "title": "Scope, Drawn",
+  "blurb": "Press and drag to write a waveform into the buffer. The beam reads it back.",
+  "tags": [
+   "canvas",
+   "instrument"
+  ],
+  "pal": [
+   "#061012",
+   "#CFE9F0",
+   "#4FD1C5",
+   "#FFB86B"
+  ],
+  "pair": "ms",
+  "chrome": "bar"
+ },
+ {
+  "n": 22,
+  "slug": "piano-roll",
+  "title": "Piano Roll",
+  "blurb": "Click cells to place notes. The playhead runs the loop and lights whatever it crosses.",
+  "tags": [
+   "canvas",
+   "music"
+  ],
+  "pal": [
+   "#0E0B13",
+   "#F4EDE4",
+   "#FF7A59",
+   "#8BD3DD"
+  ],
+  "pair": "gs",
+  "chrome": "bar"
+ },
+ {
+  "n": 23,
+  "slug": "bezier-studio",
+  "title": "Bezier Studio",
+  "blurb": "Four points, one curve. Drag any of them and watch the construction follow.",
+  "tags": [
+   "canvas",
+   "tool"
+  ],
+  "pal": [
+   "#F2F1EC",
+   "#1B1A18",
+   "#C8452F",
+   "#8A877D"
+  ],
+  "pair": "sg",
+  "chrome": "corner"
+ },
+ {
+  "n": 24,
+  "slug": "easing-lab",
+  "title": "Easing Lab",
+  "blurb": "Seven cubic-bezier timings, one travelling dot. Pick a curve and watch the pace.",
+  "tags": [
+   "canvas",
+   "motion"
+  ],
+  "pal": [
+   "#0C1418",
+   "#E7F2EE",
+   "#A3E635",
+   "#F472B6"
+  ],
+  "pair": "ms",
+  "chrome": "side"
+ },
+ {
+  "n": 25,
+  "slug": "contrast-check",
+  "title": "Contrast, Measured",
+  "blurb": "Two swatches and a WCAG verdict. Drag the right panel until the numbers turn over.",
+  "tags": [
+   "tool",
+   "type"
+  ],
+  "pal": [
+   "#101010",
+   "#F5F5F2",
+   "#E23D28",
+   "#5B5B5B"
+  ],
+  "pair": "sg",
+  "chrome": "bar"
+ },
+ {
+  "n": 26,
+  "slug": "type-specimen",
+  "title": "Specimen, Adjusted",
+  "blurb": "One word, two axes. Drag sideways for tracking, up and down for weight.",
+  "tags": [
+   "type",
+   "tool"
+  ],
+  "pal": [
+   "#F4F1E8",
+   "#141312",
+   "#B5432A",
+   "#7B7A72"
+  ],
+  "pair": "gs",
+  "chrome": "side"
+ },
+ {
+  "n": 27,
+  "slug": "hue-wheel",
+  "title": "Harmonic Wheel",
+  "blurb": "Spin the wheel for a hue; five swatches fall out of it in the scheme you pick.",
+  "tags": [
+   "colour",
+   "tool"
+  ],
+  "pal": [
+   "#0B0B0F",
+   "#FAFAF7",
+   "#FF4D6D",
+   "#FFD166"
+  ],
+  "pair": "sm",
+  "chrome": "corner"
+ },
+ {
+  "n": 28,
+  "slug": "maze-carve",
+  "title": "Carve",
+  "blurb": "A recursive backtracker digs one cell at a time, then walks the route it left behind.",
+  "tags": [
+   "canvas",
+   "algorithm"
+  ],
+  "pal": [
+   "#0F1B2D",
+   "#E8EEF7",
+   "#7CE0D3",
+   "#FF9F45"
+  ],
+  "pair": "gs",
+  "chrome": "bar"
+ },
+ {
+  "n": 29,
+  "slug": "a-star",
+  "title": "A*, Painted",
+  "blurb": "Draw walls with the pointer, click once to move the goal. The frontier chases it.",
+  "tags": [
+   "canvas",
+   "algorithm"
+  ],
+  "pal": [
+   "#12100E",
+   "#EFE9DE",
+   "#6EE7A8",
+   "#E879F9"
+  ],
+  "pair": "ms",
+  "chrome": "corner"
+ },
+ {
+  "n": 30,
+  "slug": "sudoku-fill",
+  "title": "Nine by Nine",
+  "blurb": "A generated grid solves itself, one honest deduction at a time.",
+  "tags": [
+   "puzzle",
+   "algorithm"
+  ],
+  "pal": [
+   "#EDE9E0",
+   "#241F1A",
+   "#2B6CB0",
+   "#A09483"
+  ],
+  "pair": "ms",
+  "chrome": "bar"
+ },
+ {
+  "n": 31,
+  "slug": "lights-out",
+  "title": "Lights Out",
+  "blurb": "Press a lamp and its four neighbours turn over too. Put every one of them out.",
+  "tags": [
+   "puzzle",
+   "canvas"
+  ],
+  "pal": [
+   "#0A0C14",
+   "#D9E2F0",
+   "#FFC65C",
+   "#5B6EA8"
+  ],
+  "pair": "gs",
+  "chrome": "corner"
+ },
+ {
+  "n": 32,
+  "slug": "fifteen-puzzle",
+  "title": "Fifteen",
+  "blurb": "Slide a tile into the gap. Fifteen numbers, one empty square, no shortcuts.",
+  "tags": [
+   "puzzle",
+   "canvas"
+  ],
+  "pal": [
+   "#EFEAE3",
+   "#1C1B19",
+   "#C2410C",
+   "#9A948A"
+  ],
+  "pair": "sg",
+  "chrome": "side"
+ },
+ {
+  "n": 33,
+  "slug": "mastermind",
+  "title": "Four Pegs",
+  "blurb": "Six colours, four slots, eight guesses. Black is right place, white is right colour.",
+  "tags": [
+   "puzzle",
+   "game"
+  ],
+  "pal": [
+   "#171115",
+   "#F2E6EA",
+   "#B388EB",
+   "#F2B544"
+  ],
+  "pair": "gs",
+  "chrome": "bar"
+ },
+ {
+  "n": 34,
+  "slug": "hangman",
+  "title": "Six Strokes",
+  "blurb": "One word, six wrong letters. The drawing is your only clock.",
+  "tags": [
+   "puzzle",
+   "canvas"
+  ],
+  "pal": [
+   "#101214",
+   "#E9E6DF",
+   "#D94F3D",
+   "#6E7472"
+  ],
+  "pair": "sm",
+  "chrome": "corner"
+ },
+ {
+  "n": 35,
+  "slug": "word-ladder",
+  "title": "Ladder",
+  "blurb": "One letter per rung, every rung a real word. The shortest climb is found, not guessed.",
+  "tags": [
+   "puzzle",
+   "type"
+  ],
+  "pal": [
+   "#111110",
+   "#EFEDE6",
+   "#C9A227",
+   "#5A5A55"
+  ],
+  "pair": "ms",
+  "chrome": "side"
+ },
+ {
+  "n": 36,
+  "slug": "reaction-time",
+  "title": "Reaction",
+  "blurb": "Wait for green, then click. Ten tries make a histogram you can read honestly.",
+  "tags": [
+   "canvas",
+   "test"
+  ],
+  "pal": [
+   "#07100C",
+   "#E7F6EC",
+   "#3EF08C",
+   "#FF6B6B"
+  ],
+  "pair": "sm",
+  "chrome": "bar"
+ },
+ {
+  "n": 37,
+  "slug": "whack-a-mole",
+  "title": "Hex Moles",
+  "blurb": "They surface on a honeycomb and stay for a breath. Tap fast, keep the streak.",
+  "tags": [
+   "game",
+   "canvas"
+  ],
+  "pal": [
+   "#1A1026",
+   "#F6E9FF",
+   "#FF3D9A",
+   "#5EEAD4"
+  ],
+  "pair": "gs",
+  "chrome": "corner"
+ },
+ {
+  "n": 38,
+  "slug": "digit-span",
+  "title": "Digit Span",
+  "blurb": "Digits arrive one at a time. Give them back in order and the next round is longer.",
+  "tags": [
+   "test",
+   "canvas"
+  ],
+  "pal": [
+   "#0A0A0A",
+   "#F2EFE9",
+   "#FFB020",
+   "#3B82F6"
+  ],
+  "pair": "ms",
+  "chrome": "side"
+ },
+ {
+  "n": 39,
+  "slug": "barcode",
+  "title": "Code 39",
+  "blurb": "Type and the bars redraw. Wide and narrow, nine elements a character, no guessing.",
+  "tags": [
+   "tool",
+   "type"
+  ],
+  "pal": [
+   "#F7F5EF",
+   "#131211",
+   "#2B7A78",
+   "#B8B2A7"
+  ],
+  "pair": "sm",
+  "chrome": "bar"
+ },
+ {
+  "n": 40,
+  "slug": "metronome",
+  "title": "Metronome",
+  "blurb": "96 to the minute until you tap a faster one. Four beats, and the first one carries.",
+  "tags": [
+   "instrument",
+   "canvas"
+  ],
+  "pal": [
+   "#140F1B",
+   "#F0E6D8",
+   "#C9A66B",
+   "#E0557A"
+  ],
+  "pair": "sg",
+  "chrome": "corner"
+ },
+ {
+  "n": 41,
+  "slug": "cloth-in-wind",
+  "title": "Cloth in Wind",
+  "blurb": "A flag pinned at one edge, folding against a wind that will not settle.",
+  "tags": [
+   "canvas",
+   "physics"
+  ],
+  "pal": [
+   "#101418",
+   "#D8DEE6",
+   "#C2A15B",
+   "#6E8CA0"
+  ],
+  "pair": "sg",
+  "chrome": "side"
+ },
+ {
+  "n": 42,
+  "slug": "slinky",
+  "title": "Slinky",
+  "blurb": "A spring that hangs under its own weight, stretches, and keeps ringing.",
+  "tags": [
+   "canvas",
+   "physics"
+  ],
+  "pal": [
+   "#0C0B10",
+   "#CFCBE0",
+   "#7FD1C1",
+   "#E8D9B5"
+  ],
+  "pair": "ms",
+  "chrome": "corner"
+ },
+ {
+  "n": 43,
+  "slug": "cut-rope",
+  "title": "Cut Rope",
+  "blurb": "Pull it, throw it, then click once to sever it. Every half falls on its own.",
+  "tags": [
+   "canvas",
+   "physics"
+  ],
+  "pal": [
+   "#0F0D14",
+   "#EADFD3",
+   "#FF8B5E",
+   "#5BC0BE"
+  ],
+  "pair": "gs",
+  "chrome": "bar"
+ },
+ {
+  "n": 44,
+  "slug": "jelly-block",
+  "title": "Jelly Block",
+  "blurb": "A slab of gelatin on a lattice of springs. Squeeze it and it argues back.",
+  "tags": [
+   "canvas",
+   "physics"
+  ],
+  "pal": [
+   "#120C1D",
+   "#F2E9FF",
+   "#FF5EA8",
+   "#38E8C6"
+  ],
+  "pair": "sm",
+  "chrome": "corner"
+ },
+ {
+  "n": 45,
+  "slug": "stirred-pool",
+  "title": "Stirred Pool",
+  "blurb": "Six hundred particles resolved by position, not force. Hold and circle to stir.",
+  "tags": [
+   "canvas",
+   "simulation",
+   "fluid"
+  ],
+  "pal": [
+   "#071014",
+   "#DCEAF2",
+   "#46C2FF",
+   "#FFB03A"
+  ],
+  "pair": "gs",
+  "chrome": "bar"
+ },
+ {
+  "n": 46,
+  "slug": "smoke-plume",
+  "title": "Smoke",
+  "blurb": "A hot source at the floor. Buoyancy folds the plume into ribbons on the way up.",
+  "tags": [
+   "canvas",
+   "simulation",
+   "fluid"
+  ],
+  "pal": [
+   "#140F0C",
+   "#F3E4CE",
+   "#E0703A",
+   "#8FA9A0"
+  ],
+  "pair": "ms",
+  "chrome": "corner"
+ },
+ {
+  "n": 47,
+  "slug": "snow-globe",
+  "title": "Snow Globe",
+  "blurb": "Tilt it and the snow finds a new floor. Shake it and it starts over.",
+  "tags": [
+   "canvas",
+   "toy",
+   "physics"
+  ],
+  "pal": [
+   "#0B1020",
+   "#E8F1FF",
+   "#9FD8FF",
+   "#FF8FA3"
+  ],
+  "pair": "sm",
+  "chrome": "bar"
+ },
+ {
+  "n": 48,
+  "slug": "catapult",
+  "title": "Catapult",
+  "blurb": "Drag to set angle and tension. The dotted line is where the stone will go.",
+  "tags": [
+   "canvas",
+   "physics",
+   "toy"
+  ],
+  "pal": [
+   "#EFE6D4",
+   "#2A2118",
+   "#C4532F",
+   "#4A6B5A"
+  ],
+  "pair": "sg",
+  "chrome": "corner"
+ },
+ {
+  "n": 49,
+  "slug": "domino-run",
+  "title": "Domino Run",
+  "blurb": "Eighteen tiles, one push, and a front that travels faster than any single tile falls.",
+  "tags": [
+   "canvas",
+   "physics"
+  ],
+  "pal": [
+   "#F3EDE1",
+   "#221E1A",
+   "#E0452F",
+   "#1F6FEB"
+  ],
+  "pair": "ms",
+  "chrome": "side"
+ },
+ {
+  "n": 50,
+  "slug": "newtons-cradle",
+  "title": "Newton's Cradle",
+  "blurb": "Five steel balls, one pull. Momentum walks out on the far side and walks back.",
+  "tags": [
+   "canvas",
+   "physics"
+  ],
+  "pal": [
+   "#0A0E12",
+   "#DFE7EE",
+   "#7AA7C7",
+   "#C9A227"
+  ],
+  "pair": "gs",
+  "chrome": "corner"
+ },
+ {
+  "n": 51,
+  "slug": "orbit-trails",
+  "title": "Gravity Well",
+  "blurb": "Seventeen bodies around one star. Click anywhere to drop in another moon.",
+  "tags": [
+   "canvas",
+   "simulation",
+   "space"
+  ],
+  "pal": [
+   "#050311",
+   "#E8E3FF",
+   "#FFD166",
+   "#FF6FA5"
+  ],
+  "pair": "sm",
+  "chrome": "bar"
+ },
+ {
+  "n": 52,
+  "slug": "water-surface",
+  "title": "Water Surface",
+  "blurb": "A one-dimensional wave you can tap. The bright band is the sun caught on the slope.",
+  "tags": [
+   "canvas",
+   "physics",
+   "water"
+  ],
+  "pal": [
+   "#071821",
+   "#C7E8F5",
+   "#4E8CC4",
+   "#FFE9B0"
+  ],
+  "pair": "sg",
+  "chrome": "side"
+ },
+ {
+  "n": 53,
+  "slug": "balloon",
+  "title": "Balloon",
+  "blurb": "Hold to fill it. Let go too late and you lose it in a hundred pieces.",
+  "tags": [
+   "canvas",
+   "toy",
+   "physics"
+  ],
+  "pal": [
+   "#FBEFF0",
+   "#3A1F26",
+   "#E14B63",
+   "#7FB7A6"
+  ],
+  "pair": "gs",
+  "chrome": "bar"
+ },
+ {
+  "n": 54,
+  "slug": "pinball",
+  "title": "Pinball",
+  "blurb": "Two flippers, three bumpers, one ball. Flippers fire on pointer down.",
+  "tags": [
+   "game",
+   "canvas"
+  ],
+  "pal": [
+   "#0E0618",
+   "#F1E7FF",
+   "#FF3FA4",
+   "#36E1C9"
+  ],
+  "pair": "ms",
+  "chrome": "corner"
+ },
+ {
+  "n": 55,
+  "slug": "field-lines",
+  "title": "Field Lines",
+  "blurb": "Trace a dipole by integration. Drag the magnet and the whole field bends with it.",
+  "tags": [
+   "canvas",
+   "physics",
+   "math"
+  ],
+  "pal": [
+   "#15120E",
+   "#E8DCC8",
+   "#B98045",
+   "#7E9AA8"
+  ],
+  "pair": "sg",
+  "chrome": "side"
+ },
+ {
+  "n": 56,
+  "slug": "vector-field",
+  "title": "Vector Field",
+  "blurb": "Arrows you can read at a glance, particles you cannot. The cursor adds a vortex.",
+  "tags": [
+   "canvas",
+   "math",
+   "simulation"
+  ],
+  "pal": [
+   "#050A07",
+   "#D6FFE2",
+   "#39FF88",
+   "#2A6BFF"
+  ],
+  "pair": "ms",
+  "chrome": "bar"
+ },
+ {
+  "n": 57,
+  "slug": "block-tower",
+  "title": "Block Tower",
+  "blurb": "Drop blocks on a pile. Each one lands with the spin you gave it.",
+  "tags": [
+   "canvas",
+   "physics",
+   "toy"
+  ],
+  "pal": [
+   "#17161A",
+   "#EDE9E3",
+   "#E5533D",
+   "#4B7BEC"
+  ],
+  "pair": "sm",
+  "chrome": "corner"
+ },
+ {
+  "n": 58,
+  "slug": "pendulum-wave",
+  "title": "Pendulum Wave",
+  "blurb": "Twenty-four pendulums tuned so they line up, unlace and line up again.",
+  "tags": [
+   "canvas",
+   "physics"
+  ],
+  "pal": [
+   "#F5F2EC",
+   "#1B1A18",
+   "#B4532A",
+   "#3C5A99"
+  ],
+  "pair": "sg",
+  "chrome": "bar"
+ },
+ {
+  "n": 59,
+  "slug": "harmonograph",
+  "title": "Harmonograph",
+  "blurb": "Four decaying sines, two axes, one ink line that never quite closes.",
+  "tags": [
+   "canvas",
+   "math"
+  ],
+  "pal": [
+   "#F7F4ED",
+   "#23211D",
+   "#8A8279",
+   "#B8894A"
+  ],
+  "pair": "ms",
+  "chrome": "side"
+ },
+ {
+  "n": 60,
+  "slug": "kinetic-sculpture",
+  "title": "Kinetic Sculpture",
+  "blurb": "Five brass arms, five different speeds. The tip never repeats its own path.",
+  "tags": [
+   "canvas",
+   "math",
+   "motion"
+  ],
+  "pal": [
+   "#0B0A08",
+   "#E7DCC6",
+   "#C89A4B",
+   "#6D8F86"
+  ],
+  "pair": "gs",
+  "chrome": "corner"
+ },
+ {
+  "n": 61,
+  "slug": "text-rain",
+  "title": "Text Rain",
+  "blurb": "Letters fall one at a time and pile up. Click a column to drop its stack.",
+  "tags": [
+   "canvas",
+   "type"
+  ],
+  "pal": [
+   "#101317",
+   "#E6E4DC",
+   "#F0B429",
+   "#5FAD56"
+  ],
+  "pair": "ms",
+  "chrome": "bar"
+ },
+ {
+  "n": 62,
+  "slug": "ascii-blob",
+  "title": "ASCII Field",
+  "blurb": "Three drifting masses sampled onto a character grid. The pointer is the light.",
+  "tags": [
+   "canvas",
+   "type"
+  ],
+  "pal": [
+   "#F4F1E8",
+   "#1C1B17",
+   "#7A6A53",
+   "#A9B39B"
+  ],
+  "pair": "sm",
+  "chrome": "corner"
+ },
+ {
+  "n": 63,
+  "slug": "code-rain",
+  "title": "Code Rain",
+  "blurb": "A wall of tokens scrolling down, each tail dimmer than the head above it.",
+  "tags": [
+   "canvas",
+   "type"
+  ],
+  "pal": [
+   "#050A0E",
+   "#CFFFE0",
+   "#2BFF88",
+   "#7C5CFF"
+  ],
+  "pair": "ms",
+  "chrome": "side"
+ },
+ {
+  "n": 64,
+  "slug": "relay-terminal",
+  "title": "Relay Terminal",
+  "blurb": "A prompt that answers twelve commands, and a history that remembers the rest.",
+  "tags": [
+   "canvas",
+   "type",
+   "interaction"
+  ],
+  "pal": [
+   "#0C0A07",
+   "#EADFC8",
+   "#FFB347",
+   "#8AB07A"
+  ],
+  "pair": "ms",
+  "chrome": "bar"
+ },
+ {
+  "n": 65,
+  "slug": "typing-drift",
+  "title": "Typing Drift",
+  "blurb": "A passage, your keystrokes, and two numbers that only move when you do.",
+  "tags": [
+   "canvas",
+   "type",
+   "interaction"
+  ],
+  "pal": [
+   "#EDEAE2",
+   "#22211D",
+   "#2F6F4E",
+   "#C0453A"
+  ],
+  "pair": "sg",
+  "chrome": "bar"
+ },
+ {
+  "n": 66,
+  "slug": "split-flap",
+  "title": "Split Flap",
+  "blurb": "Twenty-eight little hinged panels spelling one sentence, one clack at a time.",
+  "tags": [
+   "canvas",
+   "type"
+  ],
+  "pal": [
+   "#14161C",
+   "#F2EEE4",
+   "#FF7A45",
+   "#3FC1C9"
+  ],
+  "pair": "gs",
+  "chrome": "corner"
+ },
+ {
+  "n": 67,
+  "slug": "flip-clock",
+  "title": "Flip Clock",
+  "blurb": "Six hinged cards and the real time, pulled from the machine once a second.",
+  "tags": [
+   "canvas",
+   "type"
+  ],
+  "pal": [
+   "#E7E3DA",
+   "#16161B",
+   "#B23A2C",
+   "#8C8779"
+  ],
+  "pair": "sg",
+  "chrome": "side"
+ },
+ {
+  "n": 68,
+  "slug": "dot-matrix",
+  "title": "Dot Matrix",
+  "blurb": "A five-millimetre pitch, a long strip of type, and a slow rightward drift.",
+  "tags": [
+   "canvas",
+   "type"
+  ],
+  "pal": [
+   "#08070A",
+   "#FFF3E2",
+   "#FF9F1C",
+   "#E71D36"
+  ],
+  "pair": "sm",
+  "chrome": "bar"
+ },
+ {
+  "n": 69,
+  "slug": "morse-lamp",
+  "title": "Morse Lamp",
+  "blurb": "Dots, dashes and the gaps between them, timed to a single counting unit.",
+  "tags": [
+   "canvas",
+   "type"
+  ],
+  "pal": [
+   "#0A0E14",
+   "#E4EDF5",
+   "#F25F5C",
+   "#70C1B3"
+  ],
+  "pair": "ms",
+  "chrome": "bar"
+ },
+ {
+  "n": 70,
+  "slug": "sphere-light",
+  "title": "Sphere, Lit",
+  "blurb": "A sentence wound around a turning sphere, lit from wherever your pointer sits.",
+  "tags": [
+   "canvas",
+   "type"
+  ],
+  "pal": [
+   "#0B0B0D",
+   "#EDEAE0",
+   "#A8C0A0",
+   "#6E7A75"
+  ],
+  "pair": "ms",
+  "chrome": "corner"
+ },
+ {
+  "n": 71,
+  "slug": "anagram-race",
+  "title": "Anagram Race",
+  "blurb": "Unscramble the word before the bar empties. Speed is the only multiplier.",
+  "tags": [
+   "game",
+   "type",
+   "interaction"
+  ],
+  "pal": [
+   "#150B14",
+   "#FFE9F3",
+   "#FF3D81",
+   "#FFC93C"
+  ],
+  "pair": "sg",
+  "chrome": "bar"
+ },
+ {
+  "n": 72,
+  "slug": "palindrome-river",
+  "title": "Palindrome River",
+  "blurb": "A sentence and its reflection. Only the letters that line up with their mirror agree.",
+  "tags": [
+   "canvas",
+   "language"
+  ],
+  "pal": [
+   "#EFF3EF",
+   "#16211A",
+   "#3E6B5A",
+   "#9BB8A8"
+  ],
+  "pair": "sg",
+  "chrome": "corner"
+ },
+ {
+  "n": 73,
+  "slug": "caesar-wheel",
+  "title": "Caesar Wheel",
+  "blurb": "Two alphabets, one ring you can turn by hand, and the cipher that falls out of it.",
+  "tags": [
+   "canvas",
+   "language",
+   "interaction"
+  ],
+  "pal": [
+   "#1A1512",
+   "#F2E6CF",
+   "#E0A34A",
+   "#8E4A3C"
+  ],
+  "pair": "gs",
+  "chrome": "side"
+ },
+ {
+  "n": 74,
+  "slug": "word-clock",
+  "title": "Word Clock",
+  "blurb": "Ten rows of letters, and only the ones that spell the actual time are lit.",
+  "tags": [
+   "type",
+   "time"
+  ],
+  "pal": [
+   "#0E0E0C",
+   "#E9E4D6",
+   "#C9B458",
+   "#6B6A5E"
+  ],
+  "pair": "ms",
+  "chrome": "bar"
+ },
+ {
+  "n": 75,
+  "slug": "poem-assembler",
+  "title": "Poem Assembler",
+  "blurb": "Four banks of fragments and a seed. The same seed always gives the same poem.",
+  "tags": [
+   "type",
+   "language"
+  ],
+  "pal": [
+   "#181818",
+   "#EFEBE2",
+   "#B0A48C",
+   "#5B5750"
+  ],
+  "pair": "sg",
+  "chrome": "corner"
+ },
+ {
+  "n": 76,
+  "slug": "table-tennis",
+  "title": "Table Tennis",
+  "blurb": "Your paddle follows the pointer. The other one watches the ball and guesses late.",
+  "tags": [
+   "game",
+   "canvas"
+  ],
+  "pal": [
+   "#0A1018",
+   "#E8EEF4",
+   "#00E0B8",
+   "#FF4D6D"
+  ],
+  "pair": "sm",
+  "chrome": "bar"
+ },
+ {
+  "n": 77,
+  "slug": "tetris-lite",
+  "title": "Tetris, Lite",
+  "blurb": "Ten columns, seven shapes, and a line that disappears when it is finally full.",
+  "tags": [
+   "game",
+   "canvas"
+  ],
+  "pal": [
+   "#0D0B14",
+   "#EDE7F6",
+   "#7C4DFF",
+   "#FFD166"
+  ],
+  "pair": "gs",
+  "chrome": "side"
+ },
+ {
+  "n": 78,
+  "slug": "tilt-maze",
+  "title": "Tilt Maze",
+  "blurb": "A steel ball in a carved maze. The pointer tilts the board and gravity does the rest.",
+  "tags": [
+   "game",
+   "physics"
+  ],
+  "pal": [
+   "#12100D",
+   "#F0E7D8",
+   "#D96C3B",
+   "#5C8A73"
+  ],
+  "pair": "gs",
+  "chrome": "bar"
+ },
+ {
+  "n": 79,
+  "slug": "hanoi-solver",
+  "title": "Hanoi, Solved",
+  "blurb": "A recursive plan played back one disc at a time, in exactly the fewest moves there are.",
+  "tags": [
+   "canvas",
+   "algorithm"
+  ],
+  "pal": [
+   "#1B1A17",
+   "#E8E2D4",
+   "#8C8474",
+   "#C2503C"
+  ],
+  "pair": "sg",
+  "chrome": "bar"
+ },
+ {
+  "n": 80,
+  "slug": "reflex-duel",
+  "title": "Reflex Duel",
+  "blurb": "One target lights. Hit it before the rival does, three rounds out of five.",
+  "tags": [
+   "game",
+   "interaction"
+  ],
+  "pal": [
+   "#0B0F0C",
+   "#E8F5E9",
+   "#B6FF3D",
+   "#FF2E93"
+  ],
+  "pair": "gs",
+  "chrome": "bar"
+ },
+ {
+  "n": 81,
+  "slug": "terrain-flyover",
+  "title": "Terrain Flyover",
+  "blurb": "A noise field becomes ground. The fog decides how far ahead you can see.",
+  "tags": [
+   "three",
+   "shader",
+   "terrain"
+  ],
+  "pal": [
+   "#141A17",
+   "#E3EAE0",
+   "#9DB3A2",
+   "#CBB894"
+  ],
+  "kind": "3d",
+  "pair": "gs",
+  "chrome": "side"
+ },
+ {
+  "n": 82,
+  "slug": "brick-tower",
+  "title": "Brick Tower",
+  "blurb": "Two hundred bricks fall into a tower, hold for a breath, then rebuild.",
+  "tags": [
+   "three",
+   "instancing",
+   "animation"
+  ],
+  "pal": [
+   "#0C0B16",
+   "#F4F1EA",
+   "#FF6B3C",
+   "#3F7DFF"
+  ],
+  "kind": "3d",
+  "pair": "gs",
+  "chrome": "bar"
+ },
+ {
+  "n": 83,
+  "slug": "point-sphere",
+  "title": "Dot Sphere",
+  "blurb": "Fourteen thousand points on a sphere. Touch it and the surface shivers.",
+  "tags": [
+   "three",
+   "points",
+   "quiet"
+  ],
+  "pal": [
+   "#EFEDE7",
+   "#141414",
+   "#8C8579",
+   "#B4552D"
+  ],
+  "kind": "3d",
+  "pair": "sg",
+  "chrome": "corner"
+ },
+ {
+  "n": 84,
+  "slug": "wire-tunnel",
+  "title": "Wire Tunnel",
+  "blurb": "Forty rings, one line buffer. Steer with the cursor and it turns to follow.",
+  "tags": [
+   "three",
+   "lines",
+   "motion"
+  ],
+  "pal": [
+   "#15021F",
+   "#F7EBFF",
+   "#FF2D95",
+   "#22E0FF"
+  ],
+  "kind": "3d",
+  "pair": "ms",
+  "chrome": "bar"
+ },
+ {
+  "n": 85,
+  "slug": "spiral-galaxy",
+  "title": "Spiral Galaxy",
+  "blurb": "Twenty-six thousand stars on two arms, each turning at its own speed.",
+  "tags": [
+   "three",
+   "points",
+   "space"
+  ],
+  "pal": [
+   "#05030D",
+   "#F6EFE3",
+   "#FFB86B",
+   "#8B9BFF"
+  ],
+  "kind": "3d",
+  "pair": "gs",
+  "chrome": "corner"
+ },
+ {
+  "n": 86,
+  "slug": "letter-cloud",
+  "title": "Letter Cloud",
+  "blurb": "Two hundred and forty letters orbit in a sphere and turn to face you.",
+  "tags": [
+   "three",
+   "type",
+   "instancing"
+  ],
+  "pal": [
+   "#F6F2E9",
+   "#181C24",
+   "#E2543A",
+   "#2B6BE0"
+  ],
+  "kind": "3d",
+  "pair": "ms",
+  "chrome": "corner"
+ },
+ {
+  "n": 87,
+  "slug": "dusk-shell",
+  "title": "Dusk Shell",
+  "blurb": "One sphere, one shader. The sun sets where you point and the stars come out.",
+  "tags": [
+   "three",
+   "shader",
+   "sky"
+  ],
+  "pal": [
+   "#1C1026",
+   "#FFEFE2",
+   "#FF8A3D",
+   "#5B4BFF"
+  ],
+  "kind": "3d",
+  "pair": "sg",
+  "chrome": "side"
+ },
+ {
+  "n": 88,
+  "slug": "voxel-painter",
+  "title": "Voxel Painter",
+  "blurb": "Click the grid to stack cubes. When the plot is full it wipes itself clean.",
+  "tags": [
+   "three",
+   "voxel",
+   "interactive"
+  ],
+  "pal": [
+   "#101418",
+   "#F0F4F8",
+   "#FFC857",
+   "#3DDC97"
+  ],
+  "kind": "3d",
+  "pair": "gs",
+  "chrome": "bar"
+ },
+ {
+  "n": 89,
+  "slug": "geometry-corridor",
+  "title": "Geometry Corridor",
+  "blurb": "No textures, only beams: eighteen modules of columns and lintels, endlessly recycled.",
+  "tags": [
+   "three",
+   "architecture",
+   "quiet"
+  ],
+  "pal": [
+   "#121110",
+   "#EDE7DB",
+   "#A79C8E",
+   "#D9B98A"
+  ],
+  "kind": "3d",
+  "pair": "sg",
+  "chrome": "side"
+ },
+ {
+  "n": 90,
+  "slug": "sine-lattice",
+  "title": "Sine Lattice",
+  "blurb": "Three hundred small cubes riding a field of two crossing sines. The cursor dents it.",
+  "tags": [
+   "three",
+   "instancing",
+   "quiet"
+  ],
+  "pal": [
+   "#0A0F16",
+   "#D7E3F0",
+   "#6F8FB5",
+   "#AFC6DC"
+  ],
+  "kind": "3d",
+  "pair": "ms",
+  "chrome": "bar"
+ },
+ {
+  "n": 91,
+  "slug": "knot-two-lights",
+  "title": "Knot, Two Lights",
+  "blurb": "A metal torus knot lit by one warm and one cold lamp, both chasing the cursor.",
+  "tags": [
+   "three",
+   "lighting",
+   "material"
+  ],
+  "pal": [
+   "#08090C",
+   "#FFF4E6",
+   "#FF3D00",
+   "#00D1FF"
+  ],
+  "kind": "3d",
+  "pair": "gs",
+  "chrome": "corner"
+ },
+ {
+  "n": 92,
+  "slug": "boxed-type",
+  "title": "Boxed Type",
+  "blurb": "A word sampled into a grid, extruded into boxes, turning slowly in space.",
+  "tags": [
+   "three",
+   "type",
+   "voxel"
+  ],
+  "pal": [
+   "#F1EFE9",
+   "#191A1C",
+   "#9C3B22",
+   "#4B4A46"
+  ],
+  "kind": "3d",
+  "pair": "sg",
+  "chrome": "bar"
+ },
+ {
+  "n": 93,
+  "slug": "gravity-wells",
+  "title": "Gravity Wells",
+  "blurb": "Nine thousand particles fall toward three moving wells. The cursor is a fourth.",
+  "tags": [
+   "three",
+   "simulation",
+   "points"
+  ],
+  "pal": [
+   "#04030A",
+   "#EFE9FF",
+   "#B388FF",
+   "#FF7AB6"
+  ],
+  "kind": "3d",
+  "pair": "ms",
+  "chrome": "corner"
+ },
+ {
+  "n": 94,
+  "slug": "night-blocks",
+  "title": "Night Blocks",
+  "blurb": "An eighth of a city, generated once and lit by its own windows.",
+  "tags": [
+   "three",
+   "procedural",
+   "city"
+  ],
+  "pal": [
+   "#0B0F1A",
+   "#EAF0FF",
+   "#FF5E5B",
+   "#4ADEC8"
+  ],
+  "kind": "3d",
+  "pair": "gs",
+  "chrome": "bar"
+ },
+ {
+  "n": 95,
+  "slug": "wave-table",
+  "title": "Wave Table",
+  "blurb": "A taught mesh that holds every drop you give it. The wireframe shows the maths.",
+  "tags": [
+   "three",
+   "geometry",
+   "quiet"
+  ],
+  "pal": [
+   "#0B0D0F",
+   "#E8E5DC",
+   "#9FA9B2",
+   "#C9A16B"
+  ],
+  "kind": "3d",
+  "pair": "sg",
+  "chrome": "side"
+ },
+ {
+  "n": 96,
+  "slug": "orbit-trails",
+  "title": "Orbit Trails",
+  "blurb": "One star, seven planets, each drawing the ellipse it will never leave.",
+  "tags": [
+   "three",
+   "orbits",
+   "motion"
+  ],
+  "pal": [
+   "#070A12",
+   "#FFF6E9",
+   "#FFD166",
+   "#5BC0EB"
+  ],
+  "kind": "3d",
+  "pair": "gs",
+  "chrome": "corner"
+ },
+ {
+  "n": 97,
+  "slug": "shimmer-band",
+  "title": "Shimmer Band",
+  "blurb": "Five waves summed in a shader. The glitter path follows the light you place.",
+  "tags": [
+   "three",
+   "shader",
+   "water"
+  ],
+  "pal": [
+   "#0D1117",
+   "#DCE2E6",
+   "#7E97A8",
+   "#E9DDC4"
+  ],
+  "kind": "3d",
+  "pair": "sm",
+  "chrome": "side"
+ },
+ {
+  "n": 98,
+  "slug": "mirror-fan",
+  "title": "Mirror Fan",
+  "blurb": "One wedge of shapes, reflected nine times around an axis. Click to change the count.",
+  "tags": [
+   "three",
+   "symmetry",
+   "colour"
+  ],
+  "pal": [
+   "#0D0611",
+   "#FFEFF7",
+   "#FF4FA3",
+   "#4FE0C9"
+  ],
+  "kind": "3d",
+  "pair": "ms",
+  "chrome": "bar"
+ },
+ {
+  "n": 99,
+  "slug": "metaball-ray",
+  "title": "Metaball Ray",
+  "blurb": "Five blobs, smooth-min, one ray per pixel. The field is solved sixty times a frame.",
+  "tags": [
+   "three",
+   "raymarch",
+   "shader"
+  ],
+  "pal": [
+   "#0B0B0C",
+   "#F0EDE6",
+   "#BEB8AB",
+   "#7E796F"
+  ],
+  "kind": "3d",
+  "pair": "sg",
+  "chrome": "side"
+ },
+ {
+  "n": 100,
+  "slug": "billboard-drift",
+  "title": "Billboard Drift",
+  "blurb": "Four hundred quads that always face the camera, blown around by a curl field.",
+  "tags": [
+   "three",
+   "particles",
+   "billboard"
+  ],
+  "pal": [
+   "#10131A",
+   "#FFF0F5",
+   "#FF9BB3",
+   "#7CFFCB"
+  ],
+  "kind": "3d",
+  "pair": "gs",
+  "chrome": "corner"
  }
 ]

@@ -8,7 +8,7 @@ import * as B4 from './mechanics/d.mjs';
 import * as B5 from './mechanics/e.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
-const RUNTIME_TEXT = "/* ---- reproducible randomness: ?seed= makes a page replay exactly ---- */\nconst QS = new URLSearchParams(location.search);\nlet SEED = (function () {\n  const q = QS.get('seed');\n  if (q) return (parseInt(q, 36) >>> 0) || 1;\n  return (Math.random() * 4294967295) >>> 0;\n})();\nconst SEED0 = SEED;\nconst rnd = (a = 1, b = 0) => {\n  SEED = (SEED + 0x6D2B79F5) | 0;\n  let tt = Math.imul(SEED ^ (SEED >>> 15), 1 | SEED);\n  tt = (tt + Math.imul(tt ^ (tt >>> 7), 61 | tt)) ^ tt;\n  return b + (((tt ^ (tt >>> 14)) >>> 0) / 4294967296) * (a - b);\n};\n\n/* ---- instrument panel, hint, pause, keyboard ---- */\nconst elInst = document.getElementById('inst');\nlet fps = 60, fAcc = 0, fN = 0, paused = false;\nfunction paintInst() {\n  const rows = [['fps', Math.round(fps)], ['seed', SEED0.toString(36).slice(0, 6)]];\n  if (window.__stat) { try { (window.__stat() || []).slice(0, 3).forEach((r) => rows.push(r)); } catch (e) {} }\n  elInst.innerHTML = rows.map((kv) => '<span>' + kv[0] + '<b>' + kv[1] + '</b></span>').join('');\n}\nconst setPaused = (v) => { paused = v; document.body.classList.toggle('paused', v); };\nconst go = (sel) => { const a = document.querySelector('.nv a[rel=' + sel + ']'); if (a) location.href = a.href; };\nwindow.addEventListener('keydown', (e) => {\n  const k = e.key.toLowerCase();\n  if (k === ' ') { e.preventDefault(); setPaused(!paused); }\n  else if (k === 'h') document.body.classList.toggle('bare');\n  else if (k === 'f') { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); }\n  else if (k === 'r') { SEED = SEED0; if (window.__init) window.__init(); document.body.classList.remove('touched'); }\n  else if (k === 's') { SEED = (Math.random() * 4294967295) >>> 0; if (window.__init) window.__init(); }\n  else if (k === 'i') location.href = '../index.html';\n  else if (k === 'arrowright' || k === ']') go('next');\n  else if (k === 'arrowleft' || k === '[') go('prev');\n  if (window.__key) window.__key(k, e);\n});\nconst markTouched = () => document.body.classList.add('touched');\nwindow.addEventListener('pointerdown', markTouched, { once: true, passive: true });\nwindow.addEventListener('pointermove', () => markTouched(), { once: true, passive: true });\n";
+const RUNTIME_TEXT = "/* Atlas runtime — wrapped so page scripts can use any name they like.\n   Exposes exactly two things at the top level: `rnd` and `window.__rt`. */\nconst rnd = (function () {\n  const q = new URLSearchParams(location.search).get('seed');\n  let s = q ? ((parseInt(q, 36) >>> 0) || 1) : ((Math.random() * 4294967295) >>> 0);\n  const start = s;\n  const f = (a = 1, b = 0) => {\n    s = (s + 0x6D2B79F5) | 0;\n    let t = Math.imul(s ^ (s >>> 15), 1 | s);\n    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;\n    return b + (((t ^ (t >>> 14)) >>> 0) / 4294967296) * (a - b);\n  };\n  f.seed = () => start;\n  f.reseed = (v) => { s = v === undefined ? ((Math.random() * 4294967295) >>> 0) : v; };\n  return f;\n})();\n\nwindow.__rt = (function () {\n  const el = document.getElementById('inst');\n  let fps = 60, acc = 0, frames = 0, paused = false;\n\n  function paint() {\n    const rows = [['fps', Math.round(fps)], ['seed', rnd.seed().toString(36).slice(0, 6)]];\n    if (window.__stat) { try { (window.__stat() || []).slice(0, 3).forEach((r) => rows.push(r)); } catch (e) {} }\n    el.innerHTML = rows.map((kv) => '<span>' + kv[0] + '<b>' + kv[1] + '</b></span>').join('');\n  }\n\n  function tick(dt) {\n    frames++; acc += dt;\n    if (acc > 0.4) { fps = frames / acc; frames = 0; acc = 0; paint(); }\n  }\n\n  const setPaused = (v) => { paused = v; document.body.classList.toggle('paused', v); };\n  const jump = (rel) => { const a = document.querySelector('.nv a[rel=' + rel + ']'); if (a) location.href = a.href; };\n\n  window.addEventListener('keydown', (e) => {\n    const k = e.key.toLowerCase();\n    if (k === ' ') { e.preventDefault(); setPaused(!paused); }\n    else if (k === 'h') document.body.classList.toggle('bare');\n    else if (k === 'f') { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); }\n    else if (k === 'r') { rnd.reseed(rnd.seed()); if (window.__init) window.__init(); document.body.classList.remove('touched'); }\n    else if (k === 's') { rnd.reseed(); if (window.__init) window.__init(); }\n    else if (k === 'i') location.href = '../index.html';\n    else if (k === 'arrowright' || k === ']') jump('next');\n    else if (k === 'arrowleft' || k === '[') jump('prev');\n    if (window.__key) window.__key(k, e);\n  });\n\n  const touch = () => document.body.classList.add('touched');\n  window.addEventListener('pointerdown', touch, { once: true, passive: true });\n  window.addEventListener('pointermove', touch, { once: true, passive: true });\n\n  return { paint, tick, isPaused: () => paused };\n})();\n";
 const P = (...p) => path.join(ROOT, ...p);
 
 const ENTRIES = [...B1.list, ...B2.list, ...B3.list, ...B4.list, ...B5.list];
@@ -221,15 +221,14 @@ size();
 ${RUNTIME_TEXT}
 ${e.script}
 if (window.__init) window.__init();
-paintInst();
+window.__rt.paint();
 let last = performance.now(), t0 = last;
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
-  if (!paused) {
+  if (!window.__rt.isPaused()) {
     const t = (now - t0) / 1000;
-    fN++; fAcc += dt;
-    if (fAcc > 0.4) { fps = fN / fAcc; fN = 0; fAcc = 0; paintInst(); }
+    window.__rt.tick(dt);
     draw(t, dt);
   }
   requestAnimationFrame(frame);
@@ -294,12 +293,16 @@ size();
 ${RUNTIME_TEXT}
 ${e.script}
 if (window.__init) window.__init();
-paintInst();
+window.__rt.paint();
 let last = performance.now(), t0 = last;
 function frame(now) {
-  const t = (now - t0) / 1000, dt = Math.min(0.05, (now - last) / 1000);
+  const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
-  draw(t, dt);
+  if (!window.__rt.isPaused()) {
+    const t = (now - t0) / 1000;
+    window.__rt.tick(dt);
+    draw(t, dt);
+  }
   renderer.render(scene, camera);
   requestAnimationFrame(frame);
 }
@@ -324,6 +327,12 @@ function indexHTML() {
     thumb: `thumbs/${String(e.n).padStart(3, '0')}.jpg`,
     kind: e.kind === '3d' ? '3D' : '2D',
   }));
+
+  const marquee = [0, 1, 2].map((c) => {
+    const col = items.filter((_, i) => i % 3 === c);
+    const strip = [...col, ...col].map((it) => `<img src="${it.thumb}" alt="" loading="lazy" width="800" height="500">`).join('');
+    return `<div class="mq__col" style="animation-duration:${58 + c * 11}s">${strip}</div>`;
+  }).join('');
 
   const cards = items.map((it) => `
       <a class="card" href="${it.href}" data-tags="${it.tags.join(' ')}" data-title="${esc((it.title + ' ' + it.blurb + ' ' + it.tags.join(' ')).toLowerCase())}"
@@ -355,7 +364,26 @@ function indexHTML() {
 html{scroll-behavior:smooth}
 body{background:var(--paper);color:var(--ink);font-family:"Space Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-.top{position:relative;padding:clamp(56px,9vw,120px) clamp(20px,4vw,56px) clamp(28px,4vw,48px);overflow:hidden}
+.top{position:relative;padding:clamp(40px,6vw,90px) clamp(20px,4vw,56px) clamp(24px,4vw,44px);overflow:hidden}
+.top__grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,60px);align-items:center}
+.mq{position:relative;height:clamp(320px,44vh,520px);display:grid;grid-template-columns:repeat(3,1fr);gap:10px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent);
+  mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent)}
+.mq__col{display:flex;flex-direction:column;gap:10px;animation:mq 64s linear infinite;will-change:transform}
+.mq__col img{width:100%;height:auto;border-radius:8px;border:1px solid rgba(237,234,227,.10);display:block}
+.mq__col:nth-child(2){margin-top:-70px}
+.mq__col:nth-child(3){margin-top:-140px}
+@keyframes mq{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+.top__acts{position:relative;display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:11px;padding:11px 11px 11px 20px;border-radius:999px;border:none;cursor:pointer;
+  font-family:"Space Grotesk",sans-serif;font-size:13px;background:#EDEAE3;color:#0A0B0C;
+  transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 24px 40px -28px rgba(237,234,227,.6)}
+.btn .disc{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(10,11,12,.10);transition:transform .6s var(--ease)}
+.btn:hover .disc{transform:translate(2px,-1px) scale(1.05)}
+.btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.1}
+.keys{font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+@media (max-width:900px){.top__grid{grid-template-columns:1fr}.mq{display:none}}
 .top::before{content:"";position:absolute;inset:-40% -10% auto;height:120%;background:
   radial-gradient(50% 50% at 20% 20%,rgba(240,162,75,.16),transparent 70%),
   radial-gradient(45% 45% at 78% 10%,rgba(99,199,214,.13),transparent 70%);pointer-events:none}
@@ -400,13 +428,24 @@ footer{padding:clamp(30px,5vw,60px) clamp(20px,4vw,56px);border-top:1px solid va
 </head>
 <body>
 <header class="top">
-  <h1>One hundred<br><em>small</em> interfaces.</h1>
-  <p>Each page is its own mechanic, its own palette, its own frame. Some are toys, some are
-  instruments, some are just a way of looking at a number. None of them is the same page twice.</p>
-  <div class="stats">
-    <div>pages<b>100</b></div>
-    <div>in three.js<b>20</b></div>
-    <div>dependencies<b>0</b></div>
+  <div class="top__grid">
+    <div>
+      <h1>One hundred<br><em>small</em> interfaces.</h1>
+      <p>Each page is its own mechanic, its own palette, its own frame. Some are toys, some are
+      instruments, some are just a way of looking at a number. None of them is the same page twice.</p>
+      <div class="stats">
+        <div>pages<b>100</b></div>
+        <div>in three.js<b>20</b></div>
+        <div>dependencies<b>0</b></div>
+      </div>
+      <div class="top__acts">
+        <button class="btn" id="shuffle">open one at random
+          <span class="disc"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5h3l4 6h3M3 11h3l4-6h3M11 3l2 2-2 2M11 9l2 2-2 2"/></svg></span>
+        </button>
+        <span class="keys">space pause &middot; r reset &middot; s reseed &middot; h hide &middot; f full &middot; ?seed= replay</span>
+      </div>
+    </div>
+    <div class="mq" aria-hidden="true">${marquee}<div class="mq__fade"></div></div>
   </div>
 </header>
 <div class="bar" id="bar">
@@ -443,6 +482,12 @@ footer{padding:clamp(30px,5vw,60px) clamp(20px,4vw,56px);border-top:1px solid va
     tag = c.dataset.tag; apply();
   }));
   q.addEventListener('input', () => { term = q.value.trim().toLowerCase(); apply(); });
+  const shuffle = document.getElementById('shuffle');
+  if (shuffle) shuffle.addEventListener('click', () => {
+    const pool = cards.filter((c) => !c.hidden);
+    const pick = pool[Math.floor(Math.random() * pool.length)] || cards[0];
+    location.href = pick.getAttribute('href');
+  });
   document.addEventListener('keydown', (e) => {
     if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); }
     if (e.key === 'Escape') { q.value = ''; term = ''; apply(); q.blur(); }

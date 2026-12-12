@@ -12,7 +12,8 @@ import * as E from './mechanics/e.mjs';
 const MODS = { a: A, b: B, c: C, d: D, e: E };
 const only = process.argv[2];
 const PAIRS = ['gs', 'sg', 'ms', 'sm'];
-const CHROME = ['bar', 'corner', 'side'];
+const CHROME = ['bar', 'corner', 'side', 'poster', 'ticker'];
+const LOOK = ['grain', 'scan', 'frame', 'vignette'];
 
 let bad = 0, total = 0;
 const nums = new Map();
@@ -33,6 +34,7 @@ for (const [key, mod] of Object.entries(MODS)) {
     if (!Array.isArray(e.pal) || e.pal.length !== 4 || !e.pal.every((p) => /^#[0-9a-fA-F]{6}$/.test(p))) fail('pal must be 4 × #rrggbb');
     if (!PAIRS.includes(e.pair)) fail(`pair must be one of ${PAIRS.join(', ')}`);
     if (!CHROME.includes(e.chrome)) fail(`chrome must be one of ${CHROME.join(', ')}`);
+    if (e.look && (!Array.isArray(e.look) || e.look.some((f) => !LOOK.includes(f)))) fail(`look must be drawn from ${LOOK.join(', ')}`);
     if (e.kind && e.kind !== '3d') fail("kind is either absent or '3d'");
     if (typeof e.script !== 'string' || e.script.length < 200) fail('script too short');
     if (typeof e.script === 'string') {

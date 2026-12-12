@@ -2,7 +2,7 @@
 export const list = [
 {
   n: 1, slug: 'ripple-grid', title: 'Ripple Grid', blurb: 'A field of points that remembers every place you touched it.',
-  tags: ['canvas', 'interaction'], pal: ['#0A0D12', '#E9EDF2', '#5CE1E6', '#FF6B4A'], pair: 'gs', chrome: 'bar',
+  tags: ['canvas', 'interaction'], pal: ['#0A0D12', '#E9EDF2', '#5CE1E6', '#FF6B4A'], pair: 'gs', chrome: 'bar', look: ['grain', 'vignette'],
   script: `
 let pts = [], rings = [];
 __init = function () {
@@ -64,7 +64,7 @@ function draw(t, dt) {
 },
 {
   n: 3, slug: 'life', title: 'Life, Painted', blurb: 'Conway’s rules at your fingertips. Draw cells and watch them fight for air.',
-  tags: ['canvas', 'cellular'], pal: ['#12100C', '#F2E9D8', '#D8A657', '#7C9A6D'], pair: 'ms', chrome: 'bar',
+  tags: ['canvas', 'cellular'], pal: ['#12100C', '#F2E9D8', '#D8A657', '#7C9A6D'], pair: 'ms', chrome: 'ticker', look: ['frame'],
   script: `
 const S = 7; let gw = 0, gh = 0, g = null, acc = 0;
 function mk() { gw = Math.ceil(W / S); gh = Math.ceil(H / S); g = new Uint8Array(gw * gh); for (let i = 0; i < g.length; i++) g[i] = Math.random() < 0.16 ? 1 : 0; }
@@ -154,7 +154,7 @@ function draw(t, dt) {
 },
 {
   n: 5, slug: 'double-pendulum', title: 'Double Pendulum', blurb: 'Two arms, four starting conditions, no way to predict the fifth second.',
-  tags: ['canvas', 'physics'], pal: ['#0D0B10', '#EFE7F5', '#B58CFF', '#FFC46B'], pair: 'sg', chrome: 'side',
+  tags: ['canvas', 'physics'], pal: ['#0D0B10', '#EFE7F5', '#B58CFF', '#FFC46B'], pair: 'sg', chrome: 'side', look: ['grain', 'vignette'],
   script: `
 const PEND = [];
 let drag = -1;
@@ -195,7 +195,7 @@ function draw(t, dt) {
 },
 {
   n: 6, slug: 'lissajous', title: 'Lissajous', blurb: 'Two sine waves crossed at a ratio. Move the cursor to bend the curve in real time.',
-  tags: ['canvas', 'math'], pal: ['#0A0A0A', '#F5F0E6', '#FF7A45', '#3FD0C9'], pair: 'gs', chrome: 'bar',
+  tags: ['canvas', 'math'], pal: ['#0A0A0A', '#F5F0E6', '#FF7A45', '#3FD0C9'], pair: 'gs', chrome: 'poster', look: ['grain'],
   script: `
 let ph = 0;
 function draw(t, dt) {
@@ -489,7 +489,7 @@ function draw(t, dt) {
 },
 {
   n: 14, slug: 'breakout', title: 'Breakout', blurb: 'A paddle, a ball and thirty-six bricks. Move to aim, click to relaunch.',
-  tags: ['game', 'canvas'], pal: ['#0A0F14', '#E8F1F2', '#F2C14E', '#4ECDC4'], pair: 'ms', chrome: 'corner',
+  tags: ['game', 'canvas'], pal: ['#0A0F14', '#E8F1F2', '#F2C14E', '#4ECDC4'], pair: 'ms', chrome: 'corner', look: ['scan', 'vignette'],
   script: `
 let px2 = 0, ball = { x: 0, y: 0, vx: 0, vy: 0, r: 7 }, bricks = [], score = 0, lives = 3, st = 'play';
 function reset() {
@@ -738,12 +738,12 @@ function draw(t, dt) {
 },
 {
   n: 19, slug: 'starfield', title: 'Warp', blurb: 'Hold the pointer down and the field stretches. Depth becomes speed.',
-  tags: ['canvas', 'space'], pal: ['#03040A', '#E7ECF5', '#A78BFA', '#F472B6'], pair: 'ms', chrome: 'corner',
+  tags: ['canvas', 'space'], pal: ['#03040A', '#E7ECF5', '#A78BFA', '#F472B6'], pair: 'ms', chrome: 'poster', look: ['scan'],
   script: `
 let st = [], warp = 0;
 __init = function () {
   st = [];
-  for (let i = 0; i < 520; i++) st.push({ x: rnd(W * 2, -W * 0.5), y: rnd(H * 2, -H * 0.5), z: rnd(1) });
+  for (let i = 0; i < 1100; i++) st.push({ x: rnd(W * 2.4, -W * 0.7), y: rnd(H * 2.4, -H * 0.7), z: rnd(1) });
 };
 __rs = __init;
 window.__stat = () => [['warp', Math.round(warp * 100) + '%']];
@@ -752,6 +752,10 @@ function draw(t, dt) {
   const target = P.down ? 1 : 0.12;
   warp += (target - warp) * 0.06;
   const cx = W / 2, cy = H / 2, spd = 0.16 + warp * 2.4;
+  const gl = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(W, H) * 0.42);
+  gl.addColorStop(0, 'rgba(167,139,250,' + (0.10 + warp * 0.16) + ')');
+  gl.addColorStop(1, 'rgba(167,139,250,0)');
+  ctx.fillStyle = gl; ctx.fillRect(0, 0, W, H);
   for (const s of st) {
     s.z -= dt * spd;
     if (s.z <= 0.01) { s.z = 1; s.x = rnd(W * 2, -W * 0.5); s.y = rnd(H * 2, -H * 0.5); }
@@ -759,9 +763,9 @@ function draw(t, dt) {
     const x1 = cx + s.x * k * 0.35, y1 = cy + s.y * k * 0.35;
     const k2 = 1 / (s.z + 0.03);
     const x2 = cx + s.x * k2 * 0.35, y2 = cy + s.y * k2 * 0.35;
-    const al = cl(1 - s.z, 0, 1) * (0.25 + warp * 0.75);
+    const al = cl(1 - s.z, 0, 1) * (0.45 + warp * 0.55);
     ctx.strokeStyle = 'rgba(' + Math.round(167 + warp * 80) + ',' + Math.round(139 - warp * 20) + ',250,' + al + ')';
-    ctx.lineWidth = 1 + warp * 1.6;
+    ctx.lineWidth = 1.2 + warp * 2.2;
     ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
   }
   ctx.fillStyle = 'rgba(231,236,245,0.4)'; ctx.font = '10px "JetBrains Mono", monospace';

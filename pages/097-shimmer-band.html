@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shimmer Band — Atlas 097</title>
+<meta name="description" content="Five waves summed in a shader. The glitter path follows the light you place.">
+<link rel="stylesheet" href="../assets/fonts.css">
+<style>
+:root{
+  --bg:#0D1117; --fg:#DCE2E6; --a:#7E97A8; --b:#E9DDC4;
+  --f:"Instrument Sans",system-ui,sans-serif;
+  --hair:color-mix(in srgb, var(--fg) 16%, transparent);
+  --dim:color-mix(in srgb, var(--fg) 48%, transparent);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--f);overflow:hidden;cursor:crosshair;-webkit-font-smoothing:antialiased}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hud{position:fixed;z-index:6;display:flex;gap:18px;pointer-events:none}
+.hud h1{font-size:13px;font-weight:500;letter-spacing:-.01em}
+.hud p{font-size:11.5px;line-height:1.45;color:var(--dim);max-width:34ch}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+.tags span{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;padding:3px 6px;border:1px solid var(--hair);color:var(--dim);border-radius:3px}
+.nv{position:fixed;z-index:7;display:flex;gap:12px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase}
+.nv a{color:var(--dim);text-decoration:none;padding:5px 8px;border:1px solid transparent;border-radius:4px;transition:color .5s var(--ease),border-color .5s var(--ease)}
+.nv a:hover{color:var(--fg);border-color:var(--hair)}
+/* instrument panel */
+.inst{position:fixed;z-index:6;right:18px;bottom:52px;display:flex;flex-direction:column;gap:4px;
+  font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);
+  text-align:right;pointer-events:none;font-variant-numeric:tabular-nums}
+.inst b{color:var(--fg);font-weight:400;margin-left:10px}
+.inst i{display:block;width:100%;height:1px;background:var(--hair);margin:3px 0 5px}
+/* interaction hint */
+.hint{position:fixed;z-index:6;left:50%;bottom:26px;transform:translateX(-50%);
+  font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);
+  display:flex;align-items:center;gap:11px;pointer-events:none;
+  transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.hint em{font-style:normal;color:var(--a)}
+.hint s{display:block;width:22px;height:1px;background:var(--hair);text-decoration:none}
+body.touched .hint{opacity:0;transform:translateX(-50%) translateY(6px)}
+/* pause */
+.pause{position:fixed;inset:0;z-index:5;display:grid;place-items:center;pointer-events:none;
+  background:color-mix(in srgb,var(--bg) 74%,transparent);
+  font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--dim);
+  opacity:0;transition:opacity .5s var(--ease)}
+body.paused .pause{opacity:1}
+body.bare .hud,body.bare .nv,body.bare .inst,body.bare .hint{opacity:0}
+/* optional per-page treatments */
+.fx{position:fixed;inset:0;pointer-events:none;z-index:4}
+.fx--grain{opacity:.055;mix-blend-mode:screen;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-size:160px 160px}
+.fx--scan{opacity:.22;background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0 2px,rgba(0,0,0,.55) 2px 3px)}
+.fx--frame{border:1px solid var(--hair);inset:14px}
+.fx--vignette{background:radial-gradient(120% 100% at 50% 45%,transparent 45%,rgba(0,0,0,.62) 100%)}
+/* poster chrome */
+.hud--poster{left:0;top:0;bottom:0;padding:26px 18px;flex-direction:column;justify-content:space-between;align-items:center;gap:0}
+.hud--poster .hud__n{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.3em;color:var(--a)}
+.hud--poster h1{writing-mode:vertical-rl;font-family:"Instrument Serif",Georgia,serif;font-weight:400;
+  font-size:clamp(26px,4.4vw,52px);line-height:1;letter-spacing:-.01em;color:var(--fg)}
+.hud--poster ~ .nv{left:20px;bottom:16px}
+/* ticker chrome */
+.hud--ticker{left:0;right:0;bottom:0;height:34px;align-items:center;overflow:hidden;
+  background:color-mix(in srgb, var(--bg) 92%, transparent);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  border-top:1px solid var(--hair);font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--dim)}
+.hud--ticker .tk{display:flex;gap:44px;white-space:nowrap;animation:tk 34s linear infinite}
+.hud--ticker b{color:var(--fg);font-weight:400}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.hud--ticker ~ .nv{right:20px;top:16px}
+.hud--ticker ~ .inst{bottom:48px}
+.hud--ticker ~ .hint{bottom:52px}
+@media (max-width:640px){.inst{display:none}.hint{bottom:56px;font-size:8.5px}}
+/* bar */
+.hud--bar{top:0;left:0;right:0;padding:16px 20px;align-items:flex-start;justify-content:space-between;gap:30px}
+.hud--bar .hud__l{display:flex;align-items:center;gap:11px}
+.hud--bar .dot{width:6px;height:6px;border-radius:50%;background:var(--a);box-shadow:0 0 12px 1px var(--a)}
+.hud--bar .n{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9px;letter-spacing:.2em;color:var(--dim)}
+.hud--bar .hud__r p{text-align:right;margin-left:auto}
+.hud--bar ~ .nv{left:20px;bottom:16px}
+/* corner */
+.hud--corner{left:22px;bottom:104px;flex-direction:column;gap:6px;max-width:min(340px,62vw)}
+.hud--corner .hud__n{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9px;letter-spacing:.24em;color:var(--a)}
+.hud--corner h1{font-size:19px;letter-spacing:-.02em}
+.hud--corner .nv{position:fixed}
+.hud--corner ~ .nv{right:20px;bottom:16px}
+/* side */
+.hud--side{left:0;top:0;bottom:0;padding:18px 12px;align-items:center;justify-content:space-between;flex-direction:column}
+.hud--side .side__label{writing-mode:vertical-rl;transform:rotate(180deg);font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--dim)}
+.hud--side .side__n{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9px;letter-spacing:.2em;color:var(--a)}
+.hud--foot{right:22px;bottom:52px;flex-direction:column;align-items:flex-end;text-align:right;gap:0;max-width:min(360px,58vw)}
+.hud--side ~ .nv{left:44px;bottom:18px}
+@media (max-width:640px){
+  .hud--corner,.hud--foot{max-width:calc(100% - 44px)}
+  .hud--bar .hud__r{display:none}
+  .hud p{font-size:11px}
+}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<header class="hud hud--side">
+      <div class="side__label">Shimmer Band</div>
+      <div class="side__n">097</div>
+    </header>
+    <div class="hud hud--foot"><p>Five waves summed in a shader. The glitter path follows the light you place.</p><div class="tags"><span>three</span><span>shader</span><span>water</span></div></div><nav class="nv" aria-label="atlas navigation">
+      <a href="096-orbit-trails.html" rel="prev">‹ 096</a>
+      <a href="../index.html" rel="index">atlas</a>
+      <a href="098-mirror-fan.html" rel="next">098 ›</a>
+    </nav>
+<div class="hint">
+  <s></s><span>move the pointer</span><s></s>
+</div>
+<div class="inst" id="inst" aria-hidden="true"></div>
+<div class="pause" aria-hidden="true">paused &middot; space to resume</div>
+<script src="../vendor/three.iife.js"></script>
+<script>
+(() => {
+const cv = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 200);
+camera.position.set(0, 0, 6);
+let W = 0, H = 0;
+const P = { x: 0, y: 0, nx: 0, ny: 0, down: false, moved: false };
+const cl = (v, a, b) => (v < a ? a : v > b ? b : v);
+const lerp = (a, b, t) => a + (b - a) * t;
+const C = (h) => new THREE.Color(h);
+window.addEventListener('resize', () => { size(); if (window.__rs) window.__rs(); });
+window.addEventListener('pointermove', (ev) => {
+  P.x = ev.clientX; P.y = ev.clientY; P.moved = true;
+  P.nx = (ev.clientX / W) * 2 - 1; P.ny = -(ev.clientY / H) * 2 + 1;
+  if (window.__pm) window.__pm(ev);
+}, { passive: true });
+window.addEventListener('pointerdown', () => { P.down = true; if (window.__pd) window.__pd(); }, { passive: true });
+window.addEventListener('pointerup', () => { P.down = false; if (window.__pu) window.__pu(); });
+function size() {
+  W = cv.clientWidth; H = cv.clientHeight;
+  renderer.setSize(W, H, false);
+  camera.aspect = W / H; camera.updateProjectionMatrix();
+}
+size();
+/* Atlas runtime — wrapped so page scripts can use any name they like.
+   Exposes exactly two things at the top level: `rnd` and `window.__rt`. */
+const rnd = (function () {
+  const q = new URLSearchParams(location.search).get('seed');
+  let s = q ? ((parseInt(q, 36) >>> 0) || 1) : ((Math.random() * 4294967295) >>> 0);
+  const start = s;
+  const f = (a = 1, b = 0) => {
+    s = (s + 0x6D2B79F5) | 0;
+    let t = Math.imul(s ^ (s >>> 15), 1 | s);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return b + (((t ^ (t >>> 14)) >>> 0) / 4294967296) * (a - b);
+  };
+  f.seed = () => start;
+  f.reseed = (v) => { s = v === undefined ? ((Math.random() * 4294967295) >>> 0) : v; };
+  return f;
+})();
+
+window.__rt = (function () {
+  const el = document.getElementById('inst');
+  let fps = 60, acc = 0, frames = 0, paused = false;
+
+  function paint() {
+    const rows = [['fps', Math.round(fps)], ['seed', rnd.seed().toString(36).slice(0, 6)]];
+    if (window.__stat) { try { (window.__stat() || []).slice(0, 3).forEach((r) => rows.push(r)); } catch (e) {} }
+    el.innerHTML = rows.map((kv) => '<span>' + kv[0] + '<b>' + kv[1] + '</b></span>').join('');
+  }
+
+  function tick(dt) {
+    frames++; acc += dt;
+    if (acc > 0.4) { fps = frames / acc; frames = 0; acc = 0; paint(); }
+  }
+
+  const setPaused = (v) => { paused = v; document.body.classList.toggle('paused', v); };
+  const jump = (rel) => { const a = document.querySelector('.nv a[rel=' + rel + ']'); if (a) location.href = a.href; };
+
+  window.addEventListener('keydown', (e) => {
+    const k = e.key.toLowerCase();
+    if (k === ' ') { e.preventDefault(); setPaused(!paused); }
+    else if (k === 'h') document.body.classList.toggle('bare');
+    else if (k === 'f') { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); }
+    else if (k === 'r') { rnd.reseed(rnd.seed()); if (window.__init) window.__init(); document.body.classList.remove('touched'); }
+    else if (k === 's') { rnd.reseed(); if (window.__init) window.__init(); }
+    else if (k === 'i') location.href = '../index.html';
+    else if (k === 'arrowright' || k === ']') jump('next');
+    else if (k === 'arrowleft' || k === '[') jump('prev');
+    if (window.__key) window.__key(k, e);
+  });
+
+  const touch = () => document.body.classList.add('touched');
+  window.addEventListener('pointerdown', touch, { once: true, passive: true });
+  window.addEventListener('pointermove', touch, { once: true, passive: true });
+
+  return { paint, tick, isPaused: () => paused };
+})();
+
+
+scene.background = C('#0D1117');
+scene.fog = new THREE.FogExp2('#0D1117', 0.055);
+const WU = {
+  uT: { value: 0 }, uSun: { value: new THREE.Vector3(-0.25, 0.24, -1) },
+  uDeep: { value: C('#0B1016') }, uSky: { value: C('#5E7789') }, uGlint: { value: C('#E9DDC4') },
+};
+const WV = `
+uniform float uT;
+varying vec3 vW;
+varying vec3 vN;
+void main(){
+  vec3 p = position;
+  float h = 0.0;
+  vec2 g = vec2(0.0);
+  for (int i = 0; i < 5; i++) {
+    float fi = float(i);
+    float ang = 0.6 + fi * 1.31;
+    vec2 dir = vec2(cos(ang), sin(ang));
+    float len = 3.1 + fi * 1.7;
+    float k = 6.2831 / len;
+    float amp = 0.11 / (1.0 + fi * 0.85);
+    float sp = 0.9 + fi * 0.27;
+    float ph = k * dot(dir, p.xz) - uT * sp * k * 3.0;
+    h += amp * sin(ph);
+    g += amp * k * dir * cos(ph);
+  }
+  p.y += h;
+  vN = normalize(vec3(-g.x, 1.0, -g.y));
+  vec4 wp = modelMatrix * vec4(p, 1.0);
+  vW = wp.xyz;
+  gl_Position = projectionMatrix * viewMatrix * wp;
+}`;
+const WF = `
+uniform float uT;
+uniform vec3 uSun, uDeep, uSky, uGlint;
+varying vec3 vW;
+varying vec3 vN;
+float hs(vec2 p){ return fract(sin(dot(p, vec2(21.7, 91.3))) * 43758.5453); }
+void main(){
+  vec3 N = normalize(vN);
+  vec2 rip = vec2(sin(vW.x * 9.0 + uT * 1.6), cos(vW.z * 8.0 - uT * 1.2)) * 0.018;
+  N = normalize(N + vec3(rip.x, 0.0, rip.y));
+  vec3 V = normalize(cameraPosition - vW);
+  vec3 L = normalize(uSun);
+  vec3 H = normalize(L + V);
+  float spec = pow(max(dot(N, H), 0.0), 380.0);
+  float fres = pow(1.0 - max(dot(N, V), 0.0), 3.2);
+  float band = exp(-pow((vW.x + 1.6) / 2.6, 2.0));
+  float grain = hs(floor(vW.xz * 26.0) + floor(uT * 7.0));
+  vec3 col = mix(uDeep, uSky, fres * 0.85 + 0.06);
+  col += uGlint * spec * (0.5 + 9.0 * band) * (0.75 + grain * 0.7);
+  col += uGlint * pow(max(dot(N, V), 0.0), 22.0) * 0.03;
+  float fade = smoothstep(38.0, 12.0, length(vW.xz));
+  gl_FragColor = vec4(col, 1.0);
+  gl_FragColor.rgb = mix(vec3(0.05, 0.07, 0.09), gl_FragColor.rgb, 0.35 + 0.65 * fade);
+}`;
+const water = new THREE.Mesh(new THREE.PlaneGeometry(70, 70, 150, 150), new THREE.ShaderMaterial({ uniforms: WU, vertexShader: WV, fragmentShader: WF }));
+water.rotation.x = -Math.PI / 2;
+water.position.z = -12;
+scene.add(water);
+camera.position.set(0, 1.55, 5.4);
+let sx = -0.25;
+function draw(t, dt) {
+  WU.uT.value = t;
+  sx = lerp(sx, P.nx * 0.9, 0.05);
+  WU.uSun.value.set(sx * 0.55, 0.2 + Math.max(0, P.ny) * 0.3, -1).normalize();
+  water.position.x = sx * 0.8;
+  camera.position.y = 1.45 + P.ny * 0.55;
+  camera.lookAt(sx * 1.2, 0.05 + P.ny * 0.25, -22);
+}
+if (window.__init) window.__init();
+window.__rt.paint();
+let last = performance.now(), t0 = last;
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+  if (!window.__rt.isPaused()) {
+    const t = (now - t0) / 1000;
+    window.__rt.tick(dt);
+    draw(t, dt);
+  }
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

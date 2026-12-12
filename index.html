@@ -15,7 +15,26 @@
 html{scroll-behavior:smooth}
 body{background:var(--paper);color:var(--ink);font-family:"Space Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-.top{position:relative;padding:clamp(56px,9vw,120px) clamp(20px,4vw,56px) clamp(28px,4vw,48px);overflow:hidden}
+.top{position:relative;padding:clamp(40px,6vw,90px) clamp(20px,4vw,56px) clamp(24px,4vw,44px);overflow:hidden}
+.top__grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,60px);align-items:center}
+.mq{position:relative;height:clamp(320px,44vh,520px);display:grid;grid-template-columns:repeat(3,1fr);gap:10px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent);
+  mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent)}
+.mq__col{display:flex;flex-direction:column;gap:10px;animation:mq 64s linear infinite;will-change:transform}
+.mq__col img{width:100%;height:auto;border-radius:8px;border:1px solid rgba(237,234,227,.10);display:block}
+.mq__col:nth-child(2){margin-top:-70px}
+.mq__col:nth-child(3){margin-top:-140px}
+@keyframes mq{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+.top__acts{position:relative;display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:11px;padding:11px 11px 11px 20px;border-radius:999px;border:none;cursor:pointer;
+  font-family:"Space Grotesk",sans-serif;font-size:13px;background:#EDEAE3;color:#0A0B0C;
+  transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 24px 40px -28px rgba(237,234,227,.6)}
+.btn .disc{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(10,11,12,.10);transition:transform .6s var(--ease)}
+.btn:hover .disc{transform:translate(2px,-1px) scale(1.05)}
+.btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.1}
+.keys{font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+@media (max-width:900px){.top__grid{grid-template-columns:1fr}.mq{display:none}}
 .top::before{content:"";position:absolute;inset:-40% -10% auto;height:120%;background:
   radial-gradient(50% 50% at 20% 20%,rgba(240,162,75,.16),transparent 70%),
   radial-gradient(45% 45% at 78% 10%,rgba(99,199,214,.13),transparent 70%);pointer-events:none}
@@ -60,18 +79,29 @@ footer{padding:clamp(30px,5vw,60px) clamp(20px,4vw,56px);border-top:1px solid va
 </head>
 <body>
 <header class="top">
-  <h1>One hundred<br><em>small</em> interfaces.</h1>
-  <p>Each page is its own mechanic, its own palette, its own frame. Some are toys, some are
-  instruments, some are just a way of looking at a number. None of them is the same page twice.</p>
-  <div class="stats">
-    <div>pages<b>100</b></div>
-    <div>in three.js<b>20</b></div>
-    <div>dependencies<b>0</b></div>
+  <div class="top__grid">
+    <div>
+      <h1>One hundred<br><em>small</em> interfaces.</h1>
+      <p>Each page is its own mechanic, its own palette, its own frame. Some are toys, some are
+      instruments, some are just a way of looking at a number. None of them is the same page twice.</p>
+      <div class="stats">
+        <div>pages<b>100</b></div>
+        <div>in three.js<b>20</b></div>
+        <div>dependencies<b>0</b></div>
+      </div>
+      <div class="top__acts">
+        <button class="btn" id="shuffle">open one at random
+          <span class="disc"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5h3l4 6h3M3 11h3l4-6h3M11 3l2 2-2 2M11 9l2 2-2 2"/></svg></span>
+        </button>
+        <span class="keys">space pause &middot; r reset &middot; s reseed &middot; h hide &middot; f full &middot; ?seed= replay</span>
+      </div>
+    </div>
+    <div class="mq" aria-hidden="true"><div class="mq__col" style="animation-duration:58s"><img src="thumbs/001.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/004.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/007.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/010.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/013.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/016.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/019.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/022.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/025.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/028.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/031.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/034.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/037.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/040.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/043.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/046.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/049.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/052.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/055.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/058.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/061.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/064.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/067.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/070.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/073.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/076.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/079.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/082.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/085.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/088.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/091.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/094.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/097.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/100.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/001.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/004.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/007.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/010.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/013.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/016.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/019.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/022.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/025.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/028.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/031.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/034.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/037.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/040.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/043.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/046.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/049.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/052.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/055.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/058.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/061.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/064.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/067.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/070.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/073.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/076.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/079.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/082.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/085.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/088.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/091.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/094.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/097.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/100.jpg" alt="" loading="lazy" width="800" height="500"></div><div class="mq__col" style="animation-duration:69s"><img src="thumbs/002.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/005.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/008.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/011.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/014.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/017.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/020.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/023.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/026.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/029.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/032.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/035.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/038.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/041.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/044.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/047.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/050.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/053.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/056.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/059.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/062.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/065.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/068.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/071.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/074.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/077.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/080.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/083.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/086.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/089.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/092.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/095.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/098.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/002.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/005.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/008.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/011.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/014.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/017.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/020.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/023.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/026.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/029.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/032.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/035.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/038.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/041.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/044.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/047.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/050.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/053.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/056.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/059.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/062.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/065.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/068.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/071.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/074.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/077.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/080.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/083.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/086.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/089.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/092.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/095.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/098.jpg" alt="" loading="lazy" width="800" height="500"></div><div class="mq__col" style="animation-duration:80s"><img src="thumbs/003.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/006.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/009.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/012.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/015.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/018.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/021.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/024.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/027.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/030.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/033.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/036.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/039.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/042.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/045.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/048.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/051.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/054.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/057.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/060.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/063.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/066.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/069.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/072.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/075.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/078.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/081.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/084.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/087.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/090.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/093.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/096.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/099.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/003.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/006.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/009.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/012.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/015.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/018.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/021.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/024.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/027.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/030.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/033.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/036.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/039.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/042.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/045.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/048.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/051.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/054.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/057.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/060.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/063.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/066.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/069.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/072.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/075.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/078.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/081.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/084.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/087.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/090.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/093.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/096.jpg" alt="" loading="lazy" width="800" height="500"><img src="thumbs/099.jpg" alt="" loading="lazy" width="800" height="500"></div><div class="mq__fade"></div></div>
   </div>
 </header>
 <div class="bar" id="bar">
   <button class="chip on" data-tag="all">all</button>
-  <button class="chip" data-tag="algorithm">algorithm</button><button class="chip" data-tag="canvas">canvas</button><button class="chip" data-tag="cellular">cellular</button><button class="chip" data-tag="game">game</button><button class="chip" data-tag="interaction">interaction</button><button class="chip" data-tag="math">math</button><button class="chip" data-tag="physics">physics</button><button class="chip" data-tag="simulation">simulation</button><button class="chip" data-tag="space">space</button><button class="chip" data-tag="toy">toy</button><button class="chip" data-tag="type">type</button><button class="chip" data-tag="weather">weather</button>
+  <button class="chip" data-tag="algorithm">algorithm</button><button class="chip" data-tag="animation">animation</button><button class="chip" data-tag="architecture">architecture</button><button class="chip" data-tag="billboard">billboard</button><button class="chip" data-tag="canvas">canvas</button><button class="chip" data-tag="cellular">cellular</button><button class="chip" data-tag="city">city</button><button class="chip" data-tag="colour">colour</button><button class="chip" data-tag="fluid">fluid</button><button class="chip" data-tag="game">game</button><button class="chip" data-tag="geometry">geometry</button><button class="chip" data-tag="instancing">instancing</button><button class="chip" data-tag="instrument">instrument</button><button class="chip" data-tag="interaction">interaction</button><button class="chip" data-tag="interactive">interactive</button><button class="chip" data-tag="language">language</button><button class="chip" data-tag="lighting">lighting</button><button class="chip" data-tag="lines">lines</button><button class="chip" data-tag="material">material</button><button class="chip" data-tag="math">math</button><button class="chip" data-tag="motion">motion</button><button class="chip" data-tag="music">music</button><button class="chip" data-tag="orbits">orbits</button><button class="chip" data-tag="particles">particles</button><button class="chip" data-tag="physics">physics</button><button class="chip" data-tag="points">points</button><button class="chip" data-tag="procedural">procedural</button><button class="chip" data-tag="puzzle">puzzle</button><button class="chip" data-tag="quiet">quiet</button><button class="chip" data-tag="raymarch">raymarch</button><button class="chip" data-tag="shader">shader</button><button class="chip" data-tag="simulation">simulation</button><button class="chip" data-tag="sky">sky</button><button class="chip" data-tag="space">space</button><button class="chip" data-tag="symmetry">symmetry</button><button class="chip" data-tag="terrain">terrain</button><button class="chip" data-tag="test">test</button><button class="chip" data-tag="three">three</button><button class="chip" data-tag="time">time</button><button class="chip" data-tag="tool">tool</button><button class="chip" data-tag="toy">toy</button><button class="chip" data-tag="type">type</button><button class="chip" data-tag="voxel">voxel</button><button class="chip" data-tag="water">water</button><button class="chip" data-tag="weather">weather</button>
   <input class="search" id="q" type="search" placeholder="search 100 pages" aria-label="search">
 </div>
 <main class="grid" id="grid">
@@ -254,6 +284,726 @@ footer{padding:clamp(30px,5vw,60px) clamp(20px,4vw,56px);border-top:1px solid va
           <h2>Rain on Glass</h2>
           <p>Droplets accumulate, merge and run. Move the cursor to drag them downhill.</p>
         </div>
+      </a>
+      <a class="card" href="pages/021-drawn-wave.html" data-tags="canvas instrument" data-title="scope, drawn press and drag to write a waveform into the buffer. the beam reads it back. canvas instrument"
+         style="--bg:#061012;--fg:#CFE9F0;--a:#4FD1C5;--b:#FFB86B">
+        <div class="card__art"><img src="thumbs/021.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">021</span>
+          <h2>Scope, Drawn</h2>
+          <p>Press and drag to write a waveform into the buffer. The beam reads it back.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/022-piano-roll.html" data-tags="canvas music" data-title="piano roll click cells to place notes. the playhead runs the loop and lights whatever it crosses. canvas music"
+         style="--bg:#0E0B13;--fg:#F4EDE4;--a:#FF7A59;--b:#8BD3DD">
+        <div class="card__art"><img src="thumbs/022.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">022</span>
+          <h2>Piano Roll</h2>
+          <p>Click cells to place notes. The playhead runs the loop and lights whatever it crosses.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/023-bezier-studio.html" data-tags="canvas tool" data-title="bezier studio four points, one curve. drag any of them and watch the construction follow. canvas tool"
+         style="--bg:#F2F1EC;--fg:#1B1A18;--a:#C8452F;--b:#8A877D">
+        <div class="card__art"><img src="thumbs/023.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">023</span>
+          <h2>Bezier Studio</h2>
+          <p>Four points, one curve. Drag any of them and watch the construction follow.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/024-easing-lab.html" data-tags="canvas motion" data-title="easing lab seven cubic-bezier timings, one travelling dot. pick a curve and watch the pace. canvas motion"
+         style="--bg:#0C1418;--fg:#E7F2EE;--a:#A3E635;--b:#F472B6">
+        <div class="card__art"><img src="thumbs/024.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">024</span>
+          <h2>Easing Lab</h2>
+          <p>Seven cubic-bezier timings, one travelling dot. Pick a curve and watch the pace.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/025-contrast-check.html" data-tags="tool type" data-title="contrast, measured two swatches and a wcag verdict. drag the right panel until the numbers turn over. tool type"
+         style="--bg:#101010;--fg:#F5F5F2;--a:#E23D28;--b:#5B5B5B">
+        <div class="card__art"><img src="thumbs/025.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">025</span>
+          <h2>Contrast, Measured</h2>
+          <p>Two swatches and a WCAG verdict. Drag the right panel until the numbers turn over.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/026-type-specimen.html" data-tags="type tool" data-title="specimen, adjusted one word, two axes. drag sideways for tracking, up and down for weight. type tool"
+         style="--bg:#F4F1E8;--fg:#141312;--a:#B5432A;--b:#7B7A72">
+        <div class="card__art"><img src="thumbs/026.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">026</span>
+          <h2>Specimen, Adjusted</h2>
+          <p>One word, two axes. Drag sideways for tracking, up and down for weight.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/027-hue-wheel.html" data-tags="colour tool" data-title="harmonic wheel spin the wheel for a hue; five swatches fall out of it in the scheme you pick. colour tool"
+         style="--bg:#0B0B0F;--fg:#FAFAF7;--a:#FF4D6D;--b:#FFD166">
+        <div class="card__art"><img src="thumbs/027.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">027</span>
+          <h2>Harmonic Wheel</h2>
+          <p>Spin the wheel for a hue; five swatches fall out of it in the scheme you pick.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/028-maze-carve.html" data-tags="canvas algorithm" data-title="carve a recursive backtracker digs one cell at a time, then walks the route it left behind. canvas algorithm"
+         style="--bg:#0F1B2D;--fg:#E8EEF7;--a:#7CE0D3;--b:#FF9F45">
+        <div class="card__art"><img src="thumbs/028.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">028</span>
+          <h2>Carve</h2>
+          <p>A recursive backtracker digs one cell at a time, then walks the route it left behind.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/029-a-star.html" data-tags="canvas algorithm" data-title="a*, painted draw walls with the pointer, click once to move the goal. the frontier chases it. canvas algorithm"
+         style="--bg:#12100E;--fg:#EFE9DE;--a:#6EE7A8;--b:#E879F9">
+        <div class="card__art"><img src="thumbs/029.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">029</span>
+          <h2>A*, Painted</h2>
+          <p>Draw walls with the pointer, click once to move the goal. The frontier chases it.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/030-sudoku-fill.html" data-tags="puzzle algorithm" data-title="nine by nine a generated grid solves itself, one honest deduction at a time. puzzle algorithm"
+         style="--bg:#EDE9E0;--fg:#241F1A;--a:#2B6CB0;--b:#A09483">
+        <div class="card__art"><img src="thumbs/030.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">030</span>
+          <h2>Nine by Nine</h2>
+          <p>A generated grid solves itself, one honest deduction at a time.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/031-lights-out.html" data-tags="puzzle canvas" data-title="lights out press a lamp and its four neighbours turn over too. put every one of them out. puzzle canvas"
+         style="--bg:#0A0C14;--fg:#D9E2F0;--a:#FFC65C;--b:#5B6EA8">
+        <div class="card__art"><img src="thumbs/031.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">031</span>
+          <h2>Lights Out</h2>
+          <p>Press a lamp and its four neighbours turn over too. Put every one of them out.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/032-fifteen-puzzle.html" data-tags="puzzle canvas" data-title="fifteen slide a tile into the gap. fifteen numbers, one empty square, no shortcuts. puzzle canvas"
+         style="--bg:#EFEAE3;--fg:#1C1B19;--a:#C2410C;--b:#9A948A">
+        <div class="card__art"><img src="thumbs/032.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">032</span>
+          <h2>Fifteen</h2>
+          <p>Slide a tile into the gap. Fifteen numbers, one empty square, no shortcuts.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/033-mastermind.html" data-tags="puzzle game" data-title="four pegs six colours, four slots, eight guesses. black is right place, white is right colour. puzzle game"
+         style="--bg:#171115;--fg:#F2E6EA;--a:#B388EB;--b:#F2B544">
+        <div class="card__art"><img src="thumbs/033.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">033</span>
+          <h2>Four Pegs</h2>
+          <p>Six colours, four slots, eight guesses. Black is right place, white is right colour.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/034-hangman.html" data-tags="puzzle canvas" data-title="six strokes one word, six wrong letters. the drawing is your only clock. puzzle canvas"
+         style="--bg:#101214;--fg:#E9E6DF;--a:#D94F3D;--b:#6E7472">
+        <div class="card__art"><img src="thumbs/034.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">034</span>
+          <h2>Six Strokes</h2>
+          <p>One word, six wrong letters. The drawing is your only clock.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/035-word-ladder.html" data-tags="puzzle type" data-title="ladder one letter per rung, every rung a real word. the shortest climb is found, not guessed. puzzle type"
+         style="--bg:#111110;--fg:#EFEDE6;--a:#C9A227;--b:#5A5A55">
+        <div class="card__art"><img src="thumbs/035.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">035</span>
+          <h2>Ladder</h2>
+          <p>One letter per rung, every rung a real word. The shortest climb is found, not guessed.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/036-reaction-time.html" data-tags="canvas test" data-title="reaction wait for green, then click. ten tries make a histogram you can read honestly. canvas test"
+         style="--bg:#07100C;--fg:#E7F6EC;--a:#3EF08C;--b:#FF6B6B">
+        <div class="card__art"><img src="thumbs/036.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">036</span>
+          <h2>Reaction</h2>
+          <p>Wait for green, then click. Ten tries make a histogram you can read honestly.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/037-whack-a-mole.html" data-tags="game canvas" data-title="hex moles they surface on a honeycomb and stay for a breath. tap fast, keep the streak. game canvas"
+         style="--bg:#1A1026;--fg:#F6E9FF;--a:#FF3D9A;--b:#5EEAD4">
+        <div class="card__art"><img src="thumbs/037.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">037</span>
+          <h2>Hex Moles</h2>
+          <p>They surface on a honeycomb and stay for a breath. Tap fast, keep the streak.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/038-digit-span.html" data-tags="test canvas" data-title="digit span digits arrive one at a time. give them back in order and the next round is longer. test canvas"
+         style="--bg:#0A0A0A;--fg:#F2EFE9;--a:#FFB020;--b:#3B82F6">
+        <div class="card__art"><img src="thumbs/038.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">038</span>
+          <h2>Digit Span</h2>
+          <p>Digits arrive one at a time. Give them back in order and the next round is longer.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/039-barcode.html" data-tags="tool type" data-title="code 39 type and the bars redraw. wide and narrow, nine elements a character, no guessing. tool type"
+         style="--bg:#F7F5EF;--fg:#131211;--a:#2B7A78;--b:#B8B2A7">
+        <div class="card__art"><img src="thumbs/039.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">039</span>
+          <h2>Code 39</h2>
+          <p>Type and the bars redraw. Wide and narrow, nine elements a character, no guessing.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/040-metronome.html" data-tags="instrument canvas" data-title="metronome 96 to the minute until you tap a faster one. four beats, and the first one carries. instrument canvas"
+         style="--bg:#140F1B;--fg:#F0E6D8;--a:#C9A66B;--b:#E0557A">
+        <div class="card__art"><img src="thumbs/040.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">040</span>
+          <h2>Metronome</h2>
+          <p>96 to the minute until you tap a faster one. Four beats, and the first one carries.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/041-cloth-in-wind.html" data-tags="canvas physics" data-title="cloth in wind a flag pinned at one edge, folding against a wind that will not settle. canvas physics"
+         style="--bg:#101418;--fg:#D8DEE6;--a:#C2A15B;--b:#6E8CA0">
+        <div class="card__art"><img src="thumbs/041.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">041</span>
+          <h2>Cloth in Wind</h2>
+          <p>A flag pinned at one edge, folding against a wind that will not settle.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/042-slinky.html" data-tags="canvas physics" data-title="slinky a spring that hangs under its own weight, stretches, and keeps ringing. canvas physics"
+         style="--bg:#0C0B10;--fg:#CFCBE0;--a:#7FD1C1;--b:#E8D9B5">
+        <div class="card__art"><img src="thumbs/042.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">042</span>
+          <h2>Slinky</h2>
+          <p>A spring that hangs under its own weight, stretches, and keeps ringing.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/043-cut-rope.html" data-tags="canvas physics" data-title="cut rope pull it, throw it, then click once to sever it. every half falls on its own. canvas physics"
+         style="--bg:#0F0D14;--fg:#EADFD3;--a:#FF8B5E;--b:#5BC0BE">
+        <div class="card__art"><img src="thumbs/043.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">043</span>
+          <h2>Cut Rope</h2>
+          <p>Pull it, throw it, then click once to sever it. Every half falls on its own.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/044-jelly-block.html" data-tags="canvas physics" data-title="jelly block a slab of gelatin on a lattice of springs. squeeze it and it argues back. canvas physics"
+         style="--bg:#120C1D;--fg:#F2E9FF;--a:#FF5EA8;--b:#38E8C6">
+        <div class="card__art"><img src="thumbs/044.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">044</span>
+          <h2>Jelly Block</h2>
+          <p>A slab of gelatin on a lattice of springs. Squeeze it and it argues back.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/045-stirred-pool.html" data-tags="canvas simulation fluid" data-title="stirred pool six hundred particles resolved by position, not force. hold and circle to stir. canvas simulation fluid"
+         style="--bg:#071014;--fg:#DCEAF2;--a:#46C2FF;--b:#FFB03A">
+        <div class="card__art"><img src="thumbs/045.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">045</span>
+          <h2>Stirred Pool</h2>
+          <p>Six hundred particles resolved by position, not force. Hold and circle to stir.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/046-smoke-plume.html" data-tags="canvas simulation fluid" data-title="smoke a hot source at the floor. buoyancy folds the plume into ribbons on the way up. canvas simulation fluid"
+         style="--bg:#140F0C;--fg:#F3E4CE;--a:#E0703A;--b:#8FA9A0">
+        <div class="card__art"><img src="thumbs/046.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">046</span>
+          <h2>Smoke</h2>
+          <p>A hot source at the floor. Buoyancy folds the plume into ribbons on the way up.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/047-snow-globe.html" data-tags="canvas toy physics" data-title="snow globe tilt it and the snow finds a new floor. shake it and it starts over. canvas toy physics"
+         style="--bg:#0B1020;--fg:#E8F1FF;--a:#9FD8FF;--b:#FF8FA3">
+        <div class="card__art"><img src="thumbs/047.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">047</span>
+          <h2>Snow Globe</h2>
+          <p>Tilt it and the snow finds a new floor. Shake it and it starts over.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/048-catapult.html" data-tags="canvas physics toy" data-title="catapult drag to set angle and tension. the dotted line is where the stone will go. canvas physics toy"
+         style="--bg:#EFE6D4;--fg:#2A2118;--a:#C4532F;--b:#4A6B5A">
+        <div class="card__art"><img src="thumbs/048.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">048</span>
+          <h2>Catapult</h2>
+          <p>Drag to set angle and tension. The dotted line is where the stone will go.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/049-domino-run.html" data-tags="canvas physics" data-title="domino run eighteen tiles, one push, and a front that travels faster than any single tile falls. canvas physics"
+         style="--bg:#F3EDE1;--fg:#221E1A;--a:#E0452F;--b:#1F6FEB">
+        <div class="card__art"><img src="thumbs/049.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">049</span>
+          <h2>Domino Run</h2>
+          <p>Eighteen tiles, one push, and a front that travels faster than any single tile falls.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/050-newtons-cradle.html" data-tags="canvas physics" data-title="newton's cradle five steel balls, one pull. momentum walks out on the far side and walks back. canvas physics"
+         style="--bg:#0A0E12;--fg:#DFE7EE;--a:#7AA7C7;--b:#C9A227">
+        <div class="card__art"><img src="thumbs/050.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">050</span>
+          <h2>Newton's Cradle</h2>
+          <p>Five steel balls, one pull. Momentum walks out on the far side and walks back.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/051-orbit-trails.html" data-tags="canvas simulation space" data-title="gravity well seventeen bodies around one star. click anywhere to drop in another moon. canvas simulation space"
+         style="--bg:#050311;--fg:#E8E3FF;--a:#FFD166;--b:#FF6FA5">
+        <div class="card__art"><img src="thumbs/051.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">051</span>
+          <h2>Gravity Well</h2>
+          <p>Seventeen bodies around one star. Click anywhere to drop in another moon.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/052-water-surface.html" data-tags="canvas physics water" data-title="water surface a one-dimensional wave you can tap. the bright band is the sun caught on the slope. canvas physics water"
+         style="--bg:#071821;--fg:#C7E8F5;--a:#4E8CC4;--b:#FFE9B0">
+        <div class="card__art"><img src="thumbs/052.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">052</span>
+          <h2>Water Surface</h2>
+          <p>A one-dimensional wave you can tap. The bright band is the sun caught on the slope.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/053-balloon.html" data-tags="canvas toy physics" data-title="balloon hold to fill it. let go too late and you lose it in a hundred pieces. canvas toy physics"
+         style="--bg:#FBEFF0;--fg:#3A1F26;--a:#E14B63;--b:#7FB7A6">
+        <div class="card__art"><img src="thumbs/053.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">053</span>
+          <h2>Balloon</h2>
+          <p>Hold to fill it. Let go too late and you lose it in a hundred pieces.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/054-pinball.html" data-tags="game canvas" data-title="pinball two flippers, three bumpers, one ball. flippers fire on pointer down. game canvas"
+         style="--bg:#0E0618;--fg:#F1E7FF;--a:#FF3FA4;--b:#36E1C9">
+        <div class="card__art"><img src="thumbs/054.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">054</span>
+          <h2>Pinball</h2>
+          <p>Two flippers, three bumpers, one ball. Flippers fire on pointer down.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/055-field-lines.html" data-tags="canvas physics math" data-title="field lines trace a dipole by integration. drag the magnet and the whole field bends with it. canvas physics math"
+         style="--bg:#15120E;--fg:#E8DCC8;--a:#B98045;--b:#7E9AA8">
+        <div class="card__art"><img src="thumbs/055.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">055</span>
+          <h2>Field Lines</h2>
+          <p>Trace a dipole by integration. Drag the magnet and the whole field bends with it.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/056-vector-field.html" data-tags="canvas math simulation" data-title="vector field arrows you can read at a glance, particles you cannot. the cursor adds a vortex. canvas math simulation"
+         style="--bg:#050A07;--fg:#D6FFE2;--a:#39FF88;--b:#2A6BFF">
+        <div class="card__art"><img src="thumbs/056.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">056</span>
+          <h2>Vector Field</h2>
+          <p>Arrows you can read at a glance, particles you cannot. The cursor adds a vortex.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/057-block-tower.html" data-tags="canvas physics toy" data-title="block tower drop blocks on a pile. each one lands with the spin you gave it. canvas physics toy"
+         style="--bg:#17161A;--fg:#EDE9E3;--a:#E5533D;--b:#4B7BEC">
+        <div class="card__art"><img src="thumbs/057.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">057</span>
+          <h2>Block Tower</h2>
+          <p>Drop blocks on a pile. Each one lands with the spin you gave it.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/058-pendulum-wave.html" data-tags="canvas physics" data-title="pendulum wave twenty-four pendulums tuned so they line up, unlace and line up again. canvas physics"
+         style="--bg:#F5F2EC;--fg:#1B1A18;--a:#B4532A;--b:#3C5A99">
+        <div class="card__art"><img src="thumbs/058.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">058</span>
+          <h2>Pendulum Wave</h2>
+          <p>Twenty-four pendulums tuned so they line up, unlace and line up again.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/059-harmonograph.html" data-tags="canvas math" data-title="harmonograph four decaying sines, two axes, one ink line that never quite closes. canvas math"
+         style="--bg:#F7F4ED;--fg:#23211D;--a:#8A8279;--b:#B8894A">
+        <div class="card__art"><img src="thumbs/059.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">059</span>
+          <h2>Harmonograph</h2>
+          <p>Four decaying sines, two axes, one ink line that never quite closes.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/060-kinetic-sculpture.html" data-tags="canvas math motion" data-title="kinetic sculpture five brass arms, five different speeds. the tip never repeats its own path. canvas math motion"
+         style="--bg:#0B0A08;--fg:#E7DCC6;--a:#C89A4B;--b:#6D8F86">
+        <div class="card__art"><img src="thumbs/060.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">060</span>
+          <h2>Kinetic Sculpture</h2>
+          <p>Five brass arms, five different speeds. The tip never repeats its own path.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/061-text-rain.html" data-tags="canvas type" data-title="text rain letters fall one at a time and pile up. click a column to drop its stack. canvas type"
+         style="--bg:#101317;--fg:#E6E4DC;--a:#F0B429;--b:#5FAD56">
+        <div class="card__art"><img src="thumbs/061.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">061</span>
+          <h2>Text Rain</h2>
+          <p>Letters fall one at a time and pile up. Click a column to drop its stack.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/062-ascii-blob.html" data-tags="canvas type" data-title="ascii field three drifting masses sampled onto a character grid. the pointer is the light. canvas type"
+         style="--bg:#F4F1E8;--fg:#1C1B17;--a:#7A6A53;--b:#A9B39B">
+        <div class="card__art"><img src="thumbs/062.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">062</span>
+          <h2>ASCII Field</h2>
+          <p>Three drifting masses sampled onto a character grid. The pointer is the light.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/063-code-rain.html" data-tags="canvas type" data-title="code rain a wall of tokens scrolling down, each tail dimmer than the head above it. canvas type"
+         style="--bg:#050A0E;--fg:#CFFFE0;--a:#2BFF88;--b:#7C5CFF">
+        <div class="card__art"><img src="thumbs/063.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">063</span>
+          <h2>Code Rain</h2>
+          <p>A wall of tokens scrolling down, each tail dimmer than the head above it.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/064-relay-terminal.html" data-tags="canvas type interaction" data-title="relay terminal a prompt that answers twelve commands, and a history that remembers the rest. canvas type interaction"
+         style="--bg:#0C0A07;--fg:#EADFC8;--a:#FFB347;--b:#8AB07A">
+        <div class="card__art"><img src="thumbs/064.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">064</span>
+          <h2>Relay Terminal</h2>
+          <p>A prompt that answers twelve commands, and a history that remembers the rest.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/065-typing-drift.html" data-tags="canvas type interaction" data-title="typing drift a passage, your keystrokes, and two numbers that only move when you do. canvas type interaction"
+         style="--bg:#EDEAE2;--fg:#22211D;--a:#2F6F4E;--b:#C0453A">
+        <div class="card__art"><img src="thumbs/065.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">065</span>
+          <h2>Typing Drift</h2>
+          <p>A passage, your keystrokes, and two numbers that only move when you do.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/066-split-flap.html" data-tags="canvas type" data-title="split flap twenty-eight little hinged panels spelling one sentence, one clack at a time. canvas type"
+         style="--bg:#14161C;--fg:#F2EEE4;--a:#FF7A45;--b:#3FC1C9">
+        <div class="card__art"><img src="thumbs/066.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">066</span>
+          <h2>Split Flap</h2>
+          <p>Twenty-eight little hinged panels spelling one sentence, one clack at a time.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/067-flip-clock.html" data-tags="canvas type" data-title="flip clock six hinged cards and the real time, pulled from the machine once a second. canvas type"
+         style="--bg:#E7E3DA;--fg:#16161B;--a:#B23A2C;--b:#8C8779">
+        <div class="card__art"><img src="thumbs/067.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">067</span>
+          <h2>Flip Clock</h2>
+          <p>Six hinged cards and the real time, pulled from the machine once a second.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/068-dot-matrix.html" data-tags="canvas type" data-title="dot matrix a five-millimetre pitch, a long strip of type, and a slow rightward drift. canvas type"
+         style="--bg:#08070A;--fg:#FFF3E2;--a:#FF9F1C;--b:#E71D36">
+        <div class="card__art"><img src="thumbs/068.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">068</span>
+          <h2>Dot Matrix</h2>
+          <p>A five-millimetre pitch, a long strip of type, and a slow rightward drift.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/069-morse-lamp.html" data-tags="canvas type" data-title="morse lamp dots, dashes and the gaps between them, timed to a single counting unit. canvas type"
+         style="--bg:#0A0E14;--fg:#E4EDF5;--a:#F25F5C;--b:#70C1B3">
+        <div class="card__art"><img src="thumbs/069.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">069</span>
+          <h2>Morse Lamp</h2>
+          <p>Dots, dashes and the gaps between them, timed to a single counting unit.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/070-sphere-light.html" data-tags="canvas type" data-title="sphere, lit a sentence wound around a turning sphere, lit from wherever your pointer sits. canvas type"
+         style="--bg:#0B0B0D;--fg:#EDEAE0;--a:#A8C0A0;--b:#6E7A75">
+        <div class="card__art"><img src="thumbs/070.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">070</span>
+          <h2>Sphere, Lit</h2>
+          <p>A sentence wound around a turning sphere, lit from wherever your pointer sits.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/071-anagram-race.html" data-tags="game type interaction" data-title="anagram race unscramble the word before the bar empties. speed is the only multiplier. game type interaction"
+         style="--bg:#150B14;--fg:#FFE9F3;--a:#FF3D81;--b:#FFC93C">
+        <div class="card__art"><img src="thumbs/071.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">071</span>
+          <h2>Anagram Race</h2>
+          <p>Unscramble the word before the bar empties. Speed is the only multiplier.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/072-palindrome-river.html" data-tags="canvas language" data-title="palindrome river a sentence and its reflection. only the letters that line up with their mirror agree. canvas language"
+         style="--bg:#EFF3EF;--fg:#16211A;--a:#3E6B5A;--b:#9BB8A8">
+        <div class="card__art"><img src="thumbs/072.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">072</span>
+          <h2>Palindrome River</h2>
+          <p>A sentence and its reflection. Only the letters that line up with their mirror agree.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/073-caesar-wheel.html" data-tags="canvas language interaction" data-title="caesar wheel two alphabets, one ring you can turn by hand, and the cipher that falls out of it. canvas language interaction"
+         style="--bg:#1A1512;--fg:#F2E6CF;--a:#E0A34A;--b:#8E4A3C">
+        <div class="card__art"><img src="thumbs/073.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">073</span>
+          <h2>Caesar Wheel</h2>
+          <p>Two alphabets, one ring you can turn by hand, and the cipher that falls out of it.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/074-word-clock.html" data-tags="type time" data-title="word clock ten rows of letters, and only the ones that spell the actual time are lit. type time"
+         style="--bg:#0E0E0C;--fg:#E9E4D6;--a:#C9B458;--b:#6B6A5E">
+        <div class="card__art"><img src="thumbs/074.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">074</span>
+          <h2>Word Clock</h2>
+          <p>Ten rows of letters, and only the ones that spell the actual time are lit.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/075-poem-assembler.html" data-tags="type language" data-title="poem assembler four banks of fragments and a seed. the same seed always gives the same poem. type language"
+         style="--bg:#181818;--fg:#EFEBE2;--a:#B0A48C;--b:#5B5750">
+        <div class="card__art"><img src="thumbs/075.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">075</span>
+          <h2>Poem Assembler</h2>
+          <p>Four banks of fragments and a seed. The same seed always gives the same poem.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/076-table-tennis.html" data-tags="game canvas" data-title="table tennis your paddle follows the pointer. the other one watches the ball and guesses late. game canvas"
+         style="--bg:#0A1018;--fg:#E8EEF4;--a:#00E0B8;--b:#FF4D6D">
+        <div class="card__art"><img src="thumbs/076.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">076</span>
+          <h2>Table Tennis</h2>
+          <p>Your paddle follows the pointer. The other one watches the ball and guesses late.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/077-tetris-lite.html" data-tags="game canvas" data-title="tetris, lite ten columns, seven shapes, and a line that disappears when it is finally full. game canvas"
+         style="--bg:#0D0B14;--fg:#EDE7F6;--a:#7C4DFF;--b:#FFD166">
+        <div class="card__art"><img src="thumbs/077.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">077</span>
+          <h2>Tetris, Lite</h2>
+          <p>Ten columns, seven shapes, and a line that disappears when it is finally full.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/078-tilt-maze.html" data-tags="game physics" data-title="tilt maze a steel ball in a carved maze. the pointer tilts the board and gravity does the rest. game physics"
+         style="--bg:#12100D;--fg:#F0E7D8;--a:#D96C3B;--b:#5C8A73">
+        <div class="card__art"><img src="thumbs/078.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">078</span>
+          <h2>Tilt Maze</h2>
+          <p>A steel ball in a carved maze. The pointer tilts the board and gravity does the rest.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/079-hanoi-solver.html" data-tags="canvas algorithm" data-title="hanoi, solved a recursive plan played back one disc at a time, in exactly the fewest moves there are. canvas algorithm"
+         style="--bg:#1B1A17;--fg:#E8E2D4;--a:#8C8474;--b:#C2503C">
+        <div class="card__art"><img src="thumbs/079.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">079</span>
+          <h2>Hanoi, Solved</h2>
+          <p>A recursive plan played back one disc at a time, in exactly the fewest moves there are.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/080-reflex-duel.html" data-tags="game interaction" data-title="reflex duel one target lights. hit it before the rival does, three rounds out of five. game interaction"
+         style="--bg:#0B0F0C;--fg:#E8F5E9;--a:#B6FF3D;--b:#FF2E93">
+        <div class="card__art"><img src="thumbs/080.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">2D</span></div>
+        <div class="card__meta">
+          <span class="card__n">080</span>
+          <h2>Reflex Duel</h2>
+          <p>One target lights. Hit it before the rival does, three rounds out of five.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/081-terrain-flyover.html" data-tags="three shader terrain" data-title="terrain flyover a noise field becomes ground. the fog decides how far ahead you can see. three shader terrain"
+         style="--bg:#141A17;--fg:#E3EAE0;--a:#9DB3A2;--b:#CBB894">
+        <div class="card__art"><img src="thumbs/081.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">3D</span></div>
+        <div class="card__meta">
+          <span class="card__n">081</span>
+          <h2>Terrain Flyover</h2>
+          <p>A noise field becomes ground. The fog decides how far ahead you can see.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/082-brick-tower.html" data-tags="three instancing animation" data-title="brick tower two hundred bricks fall into a tower, hold for a breath, then rebuild. three instancing animation"
+         style="--bg:#0C0B16;--fg:#F4F1EA;--a:#FF6B3C;--b:#3F7DFF">
+        <div class="card__art"><img src="thumbs/082.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">3D</span></div>
+        <div class="card__meta">
+          <span class="card__n">082</span>
+          <h2>Brick Tower</h2>
+          <p>Two hundred bricks fall into a tower, hold for a breath, then rebuild.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/083-point-sphere.html" data-tags="three points quiet" data-title="dot sphere fourteen thousand points on a sphere. touch it and the surface shivers. three points quiet"
+         style="--bg:#EFEDE7;--fg:#141414;--a:#8C8579;--b:#B4552D">
+        <div class="card__art"><img src="thumbs/083.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">3D</span></div>
+        <div class="card__meta">
+          <span class="card__n">083</span>
+          <h2>Dot Sphere</h2>
+          <p>Fourteen thousand points on a sphere. Touch it and the surface shivers.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/084-wire-tunnel.html" data-tags="three lines motion" data-title="wire tunnel forty rings, one line buffer. steer with the cursor and it turns to follow. three lines motion"
+         style="--bg:#15021F;--fg:#F7EBFF;--a:#FF2D95;--b:#22E0FF">
+        <div class="card__art"><img src="thumbs/084.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">3D</span></div>
+        <div class="card__meta">
+          <span class="card__n">084</span>
+          <h2>Wire Tunnel</h2>
+          <p>Forty rings, one line buffer. Steer with the cursor and it turns to follow.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/085-spiral-galaxy.html" data-tags="three points space" data-title="spiral galaxy twenty-six thousand stars on two arms, each turning at its own speed. three points space"
+         style="--bg:#05030D;--fg:#F6EFE3;--a:#FFB86B;--b:#8B9BFF">
+        <div class="card__art"><img src="thumbs/085.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">3D</span></div>
+        <div class="card__meta">
+          <span class="card__n">085</span>
+          <h2>Spiral Galaxy</h2>
+          <p>Twenty-six thousand stars on two arms, each turning at its own speed.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/086-letter-cloud.html" data-tags="three type instancing" data-title="letter cloud two hundred and forty letters orbit in a sphere and turn to face you. three type instancing"
+         style="--bg:#F6F2E9;--fg:#181C24;--a:#E2543A;--b:#2B6BE0">
+        <div class="card__art"><img src="thumbs/086.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">3D</span></div>
+        <div class="card__meta">
+          <span class="card__n">086</span>
+          <h2>Letter Cloud</h2>
+          <p>Two hundred and forty letters orbit in a sphere and turn to face you.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/087-dusk-shell.html" data-tags="three shader sky" data-title="dusk shell one sphere, one shader. the sun sets where you point and the stars come out. three shader sky"
+         style="--bg:#1C1026;--fg:#FFEFE2;--a:#FF8A3D;--b:#5B4BFF">
+        <div class="card__art"><img src="thumbs/087.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">3D</span></div>
+        <div class="card__meta">
+          <span class="card__n">087</span>
+          <h2>Dusk Shell</h2>
+          <p>One sphere, one shader. The sun sets where you point and the stars come out.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/088-voxel-painter.html" data-tags="three voxel interactive" data-title="voxel painter click the grid to stack cubes. when the plot is full it wipes itself clean. three voxel interactive"
+         style="--bg:#101418;--fg:#F0F4F8;--a:#FFC857;--b:#3DDC97">
+        <div class="card__art"><img src="thumbs/088.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">3D</span></div>
+        <div class="card__meta">
+          <span class="card__n">088</span>
+          <h2>Voxel Painter</h2>
+          <p>Click the grid to stack cubes. When the plot is full it wipes itself clean.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/089-geometry-corridor.html" data-tags="three architecture quiet" data-title="geometry corridor no textures, only beams: eighteen modules of columns and lintels, endlessly recycled. three architecture quiet"
+         style="--bg:#121110;--fg:#EDE7DB;--a:#A79C8E;--b:#D9B98A">
+        <div class="card__art"><img src="thumbs/089.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">3D</span></div>
+        <div class="card__meta">
+          <span class="card__n">089</span>
+          <h2>Geometry Corridor</h2>
+          <p>No textures, only beams: eighteen modules of columns and lintels, endlessly recycled.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/090-sine-lattice.html" data-tags="three instancing quiet" data-title="sine lattice three hundred small cubes riding a field of two crossing sines. the cursor dents it. three instancing quiet"
+         style="--bg:#0A0F16;--fg:#D7E3F0;--a:#6F8FB5;--b:#AFC6DC">
+        <div class="card__art"><img src="thumbs/090.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">3D</span></div>
+        <div class="card__meta">
+          <span class="card__n">090</span>
+          <h2>Sine Lattice</h2>
+          <p>Three hundred small cubes riding a field of two crossing sines. The cursor dents it.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/091-knot-two-lights.html" data-tags="three lighting material" data-title="knot, two lights a metal torus knot lit by one warm and one cold lamp, both chasing the cursor. three lighting material"
+         style="--bg:#08090C;--fg:#FFF4E6;--a:#FF3D00;--b:#00D1FF">
+        <div class="card__art"><img src="thumbs/091.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">3D</span></div>
+        <div class="card__meta">
+          <span class="card__n">091</span>
+          <h2>Knot, Two Lights</h2>
+          <p>A metal torus knot lit by one warm and one cold lamp, both chasing the cursor.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/092-boxed-type.html" data-tags="three type voxel" data-title="boxed type a word sampled into a grid, extruded into boxes, turning slowly in space. three type voxel"
+         style="--bg:#F1EFE9;--fg:#191A1C;--a:#9C3B22;--b:#4B4A46">
+        <div class="card__art"><img src="thumbs/092.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">3D</span></div>
+        <div class="card__meta">
+          <span class="card__n">092</span>
+          <h2>Boxed Type</h2>
+          <p>A word sampled into a grid, extruded into boxes, turning slowly in space.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/093-gravity-wells.html" data-tags="three simulation points" data-title="gravity wells nine thousand particles fall toward three moving wells. the cursor is a fourth. three simulation points"
+         style="--bg:#04030A;--fg:#EFE9FF;--a:#B388FF;--b:#FF7AB6">
+        <div class="card__art"><img src="thumbs/093.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">3D</span></div>
+        <div class="card__meta">
+          <span class="card__n">093</span>
+          <h2>Gravity Wells</h2>
+          <p>Nine thousand particles fall toward three moving wells. The cursor is a fourth.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/094-night-blocks.html" data-tags="three procedural city" data-title="night blocks an eighth of a city, generated once and lit by its own windows. three procedural city"
+         style="--bg:#0B0F1A;--fg:#EAF0FF;--a:#FF5E5B;--b:#4ADEC8">
+        <div class="card__art"><img src="thumbs/094.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">3D</span></div>
+        <div class="card__meta">
+          <span class="card__n">094</span>
+          <h2>Night Blocks</h2>
+          <p>An eighth of a city, generated once and lit by its own windows.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/095-wave-table.html" data-tags="three geometry quiet" data-title="wave table a taught mesh that holds every drop you give it. the wireframe shows the maths. three geometry quiet"
+         style="--bg:#0B0D0F;--fg:#E8E5DC;--a:#9FA9B2;--b:#C9A16B">
+        <div class="card__art"><img src="thumbs/095.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">3D</span></div>
+        <div class="card__meta">
+          <span class="card__n">095</span>
+          <h2>Wave Table</h2>
+          <p>A taught mesh that holds every drop you give it. The wireframe shows the maths.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/096-orbit-trails.html" data-tags="three orbits motion" data-title="orbit trails one star, seven planets, each drawing the ellipse it will never leave. three orbits motion"
+         style="--bg:#070A12;--fg:#FFF6E9;--a:#FFD166;--b:#5BC0EB">
+        <div class="card__art"><img src="thumbs/096.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">3D</span></div>
+        <div class="card__meta">
+          <span class="card__n">096</span>
+          <h2>Orbit Trails</h2>
+          <p>One star, seven planets, each drawing the ellipse it will never leave.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/097-shimmer-band.html" data-tags="three shader water" data-title="shimmer band five waves summed in a shader. the glitter path follows the light you place. three shader water"
+         style="--bg:#0D1117;--fg:#DCE2E6;--a:#7E97A8;--b:#E9DDC4">
+        <div class="card__art"><img src="thumbs/097.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">3D</span></div>
+        <div class="card__meta">
+          <span class="card__n">097</span>
+          <h2>Shimmer Band</h2>
+          <p>Five waves summed in a shader. The glitter path follows the light you place.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/098-mirror-fan.html" data-tags="three symmetry colour" data-title="mirror fan one wedge of shapes, reflected nine times around an axis. click to change the count. three symmetry colour"
+         style="--bg:#0D0611;--fg:#FFEFF7;--a:#FF4FA3;--b:#4FE0C9">
+        <div class="card__art"><img src="thumbs/098.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">3D</span></div>
+        <div class="card__meta">
+          <span class="card__n">098</span>
+          <h2>Mirror Fan</h2>
+          <p>One wedge of shapes, reflected nine times around an axis. Click to change the count.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/099-metaball-ray.html" data-tags="three raymarch shader" data-title="metaball ray five blobs, smooth-min, one ray per pixel. the field is solved sixty times a frame. three raymarch shader"
+         style="--bg:#0B0B0C;--fg:#F0EDE6;--a:#BEB8AB;--b:#7E796F">
+        <div class="card__art"><img src="thumbs/099.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">3D</span></div>
+        <div class="card__meta">
+          <span class="card__n">099</span>
+          <h2>Metaball Ray</h2>
+          <p>Five blobs, smooth-min, one ray per pixel. The field is solved sixty times a frame.</p>
+        </div>
+      </a>
+      <a class="card" href="pages/100-billboard-drift.html" data-tags="three particles billboard" data-title="billboard drift four hundred quads that always face the camera, blown around by a curl field. three particles billboard"
+         style="--bg:#10131A;--fg:#FFF0F5;--a:#FF9BB3;--b:#7CFFCB">
+        <div class="card__art"><img src="thumbs/100.jpg" alt="" loading="lazy" width="800" height="500"><span class="card__kind">3D</span></div>
+        <div class="card__meta">
+          <span class="card__n">100</span>
+          <h2>Billboard Drift</h2>
+          <p>Four hundred quads that always face the camera, blown around by a curl field.</p>
+        </div>
       </a></main>
 <div class="emptypad" id="empty" hidden>nothing matches that. try another word.</div>
 <footer>
@@ -283,6 +1033,12 @@ footer{padding:clamp(30px,5vw,60px) clamp(20px,4vw,56px);border-top:1px solid va
     tag = c.dataset.tag; apply();
   }));
   q.addEventListener('input', () => { term = q.value.trim().toLowerCase(); apply(); });
+  const shuffle = document.getElementById('shuffle');
+  if (shuffle) shuffle.addEventListener('click', () => {
+    const pool = cards.filter((c) => !c.hidden);
+    const pick = pool[Math.floor(Math.random() * pool.length)] || cards[0];
+    location.href = pick.getAttribute('href');
+  });
   document.addEventListener('keydown', (e) => {
     if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); }
     if (e.key === 'Escape') { q.value = ''; term = ''; apply(); q.blur(); }
