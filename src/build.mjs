@@ -8,6 +8,7 @@ import * as B4 from './mechanics/d.mjs';
 import * as B5 from './mechanics/e.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
+const RUNTIME_TEXT = "/* ---- reproducible randomness: ?seed= makes a page replay exactly ---- */\nconst QS = new URLSearchParams(location.search);\nlet SEED = (function () {\n  const q = QS.get('seed');\n  if (q) return (parseInt(q, 36) >>> 0) || 1;\n  return (Math.random() * 4294967295) >>> 0;\n})();\nconst SEED0 = SEED;\nconst rnd = (a = 1, b = 0) => {\n  SEED = (SEED + 0x6D2B79F5) | 0;\n  let tt = Math.imul(SEED ^ (SEED >>> 15), 1 | SEED);\n  tt = (tt + Math.imul(tt ^ (tt >>> 7), 61 | tt)) ^ tt;\n  return b + (((tt ^ (tt >>> 14)) >>> 0) / 4294967296) * (a - b);\n};\n\n/* ---- instrument panel, hint, pause, keyboard ---- */\nconst elInst = document.getElementById('inst');\nlet fps = 60, fAcc = 0, fN = 0, paused = false;\nfunction paintInst() {\n  const rows = [['fps', Math.round(fps)], ['seed', SEED0.toString(36).slice(0, 6)]];\n  if (window.__stat) { try { (window.__stat() || []).slice(0, 3).forEach((r) => rows.push(r)); } catch (e) {} }\n  elInst.innerHTML = rows.map((kv) => '<span>' + kv[0] + '<b>' + kv[1] + '</b></span>').join('');\n}\nconst setPaused = (v) => { paused = v; document.body.classList.toggle('paused', v); };\nconst go = (sel) => { const a = document.querySelector('.nv a[rel=' + sel + ']'); if (a) location.href = a.href; };\nwindow.addEventListener('keydown', (e) => {\n  const k = e.key.toLowerCase();\n  if (k === ' ') { e.preventDefault(); setPaused(!paused); }\n  else if (k === 'h') document.body.classList.toggle('bare');\n  else if (k === 'f') { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); }\n  else if (k === 'r') { SEED = SEED0; if (window.__init) window.__init(); document.body.classList.remove('touched'); }\n  else if (k === 's') { SEED = (Math.random() * 4294967295) >>> 0; if (window.__init) window.__init(); }\n  else if (k === 'i') location.href = '../index.html';\n  else if (k === 'arrowright' || k === ']') go('next');\n  else if (k === 'arrowleft' || k === '[') go('prev');\n  if (window.__key) window.__key(k, e);\n});\nconst markTouched = () => document.body.classList.add('touched');\nwindow.addEventListener('pointerdown', markTouched, { once: true, passive: true });\nwindow.addEventListener('pointermove', () => markTouched(), { once: true, passive: true });\n";
 const P = (...p) => path.join(ROOT, ...p);
 
 const ENTRIES = [...B1.list, ...B2.list, ...B3.list, ...B4.list, ...B5.list];
@@ -39,6 +40,16 @@ function nav(e) {
       <a href="${String(next.n).padStart(3, '0')}-${next.slug}.html" rel="next">${String(next.n).padStart(3, '0')} ›</a>
     </nav>`,
   };
+}
+
+function hintFor(e) {
+  if (e.hint) return e.hint;
+  const t = e.tags || [];
+  if (t.includes('game')) return 'click to start &middot; arrows to play';
+  if (t.includes('simulation') || t.includes('physics')) return 'drag to disturb it';
+  if (t.includes('type')) return 'type &middot; the page listens';
+  if (t.includes('audio')) return 'click to hear it';
+  return 'move the pointer';
 }
 
 function chrome(e, n) {
@@ -83,6 +94,28 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
 .nv{position:fixed;z-index:7;display:flex;gap:12px;font-family:${FONTS.mono};font-size:9px;letter-spacing:.18em;text-transform:uppercase}
 .nv a{color:var(--dim);text-decoration:none;padding:5px 8px;border:1px solid transparent;border-radius:4px;transition:color .5s var(--ease),border-color .5s var(--ease)}
 .nv a:hover{color:var(--fg);border-color:var(--hair)}
+/* instrument panel */
+.inst{position:fixed;z-index:6;right:18px;bottom:52px;display:flex;flex-direction:column;gap:4px;
+  font-family:${FONTS.mono};font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);
+  text-align:right;pointer-events:none;font-variant-numeric:tabular-nums}
+.inst b{color:var(--fg);font-weight:400;margin-left:10px}
+.inst i{display:block;width:100%;height:1px;background:var(--hair);margin:3px 0 5px}
+/* interaction hint */
+.hint{position:fixed;z-index:6;left:50%;bottom:26px;transform:translateX(-50%);
+  font-family:${FONTS.mono};font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);
+  display:flex;align-items:center;gap:11px;pointer-events:none;
+  transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.hint em{font-style:normal;color:var(--a)}
+.hint s{display:block;width:22px;height:1px;background:var(--hair);text-decoration:none}
+body.touched .hint{opacity:0;transform:translateX(-50%) translateY(6px)}
+/* pause */
+.pause{position:fixed;inset:0;z-index:5;display:grid;place-items:center;pointer-events:none;
+  background:color-mix(in srgb,var(--bg) 74%,transparent);
+  font-family:${FONTS.mono};font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--dim);
+  opacity:0;transition:opacity .5s var(--ease)}
+body.paused .pause{opacity:1}
+body.bare .hud,body.bare .nv,body.bare .inst,body.bare .hint{opacity:0}
+@media (max-width:640px){.inst{display:none}.hint{bottom:56px;font-size:8.5px}}
 /* bar */
 .hud--bar{top:0;left:0;right:0;padding:16px 20px;align-items:flex-start;justify-content:space-between;gap:30px}
 .hud--bar .hud__l{display:flex;align-items:center;gap:11px}
@@ -91,7 +124,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
 .hud--bar .hud__r p{text-align:right;margin-left:auto}
 .hud--bar ~ .nv{left:20px;bottom:16px}
 /* corner */
-.hud--corner{left:22px;bottom:56px;flex-direction:column;gap:6px;max-width:min(340px,62vw)}
+.hud--corner{left:22px;bottom:104px;flex-direction:column;gap:6px;max-width:min(340px,62vw)}
 .hud--corner .hud__n{font-family:${FONTS.mono};font-size:9px;letter-spacing:.24em;color:var(--a)}
 .hud--corner h1{font-size:19px;letter-spacing:-.02em}
 .hud--corner .nv{position:fixed}
@@ -124,12 +157,16 @@ function shell2d(e) {
 <body>
 <canvas id="c"></canvas>
 ${chrome(e, n)}
+<div class="hint">
+  <s></s><span>${hintFor(e)}</span><s></s>
+</div>
+<div class="inst" id="inst" aria-hidden="true"></div>
+<div class="pause" aria-hidden="true">paused &middot; space to resume</div>
 <script>
 (() => {
 const cv = document.getElementById('c'), ctx = cv.getContext('2d', { alpha: false });
 let W = 0, H = 0, dpr = Math.min(2, window.devicePixelRatio || 1);
 const P = { x: -9e3, y: -9e3, px: -9e3, py: -9e3, down: false, moved: false };
-const rnd = (a = 1, b = 0) => b + Math.random() * (a - b);
 const cl = (v, a, b) => (v < a ? a : v > b ? b : v);
 const lerp = (a, b, t) => a + (b - a) * t;
 const hex = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
@@ -145,13 +182,20 @@ function size() {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
 size();
+${RUNTIME_TEXT}
 ${e.script}
 if (window.__init) window.__init();
+paintInst();
 let last = performance.now(), t0 = last;
 function frame(now) {
-  const t = (now - t0) / 1000, dt = Math.min(0.05, (now - last) / 1000);
+  const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
-  draw(t, dt);
+  if (!paused) {
+    const t = (now - t0) / 1000;
+    fN++; fAcc += dt;
+    if (fAcc > 0.4) { fps = fN / fAcc; fN = 0; fAcc = 0; paintInst(); }
+    draw(t, dt);
+  }
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
@@ -177,6 +221,11 @@ function shell3d(e) {
 <body>
 <canvas id="c"></canvas>
 ${chrome(e, n)}
+<div class="hint">
+  <s></s><span>${hintFor(e)}</span><s></s>
+</div>
+<div class="inst" id="inst" aria-hidden="true"></div>
+<div class="pause" aria-hidden="true">paused &middot; space to resume</div>
 <script src="../vendor/three.iife.js"></script>
 <script>
 (() => {
@@ -188,7 +237,6 @@ const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 200);
 camera.position.set(0, 0, 6);
 let W = 0, H = 0;
 const P = { x: 0, y: 0, nx: 0, ny: 0, down: false, moved: false };
-const rnd = (a = 1, b = 0) => b + Math.random() * (a - b);
 const cl = (v, a, b) => (v < a ? a : v > b ? b : v);
 const lerp = (a, b, t) => a + (b - a) * t;
 const C = (h) => new THREE.Color(h);
@@ -206,8 +254,10 @@ function size() {
   camera.aspect = W / H; camera.updateProjectionMatrix();
 }
 size();
+${RUNTIME_TEXT}
 ${e.script}
 if (window.__init) window.__init();
+paintInst();
 let last = performance.now(), t0 = last;
 function frame(now) {
   const t = (now - t0) / 1000, dt = Math.min(0.05, (now - last) / 1000);
@@ -330,8 +380,8 @@ footer{padding:clamp(30px,5vw,60px) clamp(20px,4vw,56px);border-top:1px solid va
 <main class="grid" id="grid">${cards}</main>
 <div class="emptypad" id="empty" hidden>nothing matches that. try another word.</div>
 <footer>
-  <span>atlas &mdash; 100 interfaces</span>
-  <span>built by hand, rendered by chromium</span>
+  <span>space pause &middot; r reset &middot; s reseed &middot; h hide chrome &middot; f fullscreen &middot; [ ] navigate &middot; ?seed= replays a page</span>
+  <span>atlas &mdash; 100 interfaces &middot; rendered by chromium</span>
 </footer>
 <script>
 (() => {

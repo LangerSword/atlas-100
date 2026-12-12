@@ -37,6 +37,7 @@ __init = function () {
   for (let i = 0; i < 190; i++) b.push({ x: rnd(W), y: rnd(H), vx: rnd(2, -1), vy: rnd(2, -1) });
 };
 __rs = __init;
+window.__stat = () => [['agents', b.length]];
 function draw(t, dt) {
   ctx.fillStyle = 'rgba(7,10,14,0.22)'; ctx.fillRect(0, 0, W, H);
   const sp = 2.2;
@@ -129,6 +130,7 @@ function tick(s) {
     const tv = a[s.i]; a[s.i] = a[m]; a[m] = tv; s.i++;
   } else quickDo(s);
 }
+window.__stat = () => [['compares', algos.reduce((m, s) => Math.max(m, s.comps), 0)]];
 function draw(t, dt) {
   ctx.fillStyle = '#0B0F14'; ctx.fillRect(0, 0, W, H);
   const cols = 2, rows = 2, cw = W / cols, ch = H / rows;
@@ -151,7 +153,7 @@ function draw(t, dt) {
 }`,
 },
 {
-  n: 5, slug: 'double-pendulum', title: 'Double Pendulum', blurb: 'Two arms, four initial conditions, no hope of predicting the fifth second. Drag to throw it.',
+  n: 5, slug: 'double-pendulum', title: 'Double Pendulum', blurb: 'Two arms, four starting conditions, no way to predict the fifth second.',
   tags: ['canvas', 'physics'], pal: ['#0D0B10', '#EFE7F5', '#B58CFF', '#FFC46B'], pair: 'sg', chrome: 'side',
   script: `
 const PEND = [];
@@ -320,7 +322,7 @@ function draw(t, dt) {
 }`,
 },
 {
-  n: 10, slug: 'metronomes', title: 'Metronomes', blurb: 'Twenty-four pendulums, phase-offset by a hair. They sync, then drift apart, then sync again.',
+  n: 10, slug: 'metronomes', title: 'Metronomes', blurb: 'Twenty-four pendulums, offset by a hair. They sync, drift, then sync again.',
   tags: ['canvas', 'physics'], pal: ['#0B0D10', '#DCE3EA', '#F5A623', '#5AC8FA'], pair: 'ms', chrome: 'side',
   script: `
 let pens = [], spread = 0;
@@ -458,6 +460,7 @@ function draw(t, dt) {
 let rock = [], sparks = [], lastShot = 0;
 __pd = function () { rock.push({ x: P.x, y: H + 10, vx: rnd(1.4, -1.4), vy: rnd(-13.6, -16.4), hue: rnd(360) }); };
 __init = function () { rock = []; sparks = []; };
+window.__stat = () => [['sparks', sparks.length]];
 function draw(t, dt) {
   ctx.fillStyle = 'rgba(5,6,10,0.22)'; ctx.fillRect(0, 0, W, H);
   for (let i = rock.length - 1; i >= 0; i--) {
@@ -486,7 +489,7 @@ function draw(t, dt) {
 },
 {
   n: 14, slug: 'breakout', title: 'Breakout', blurb: 'A paddle, a ball and thirty-six bricks. Move to aim, click to relaunch.',
-  tags: ['game', 'canvas'], pal: ['#0A0F14', '#E8F1F2', '#F2C14E', '#4ECDC4'], pair: 'mono', chrome: 'corner',
+  tags: ['game', 'canvas'], pal: ['#0A0F14', '#E8F1F2', '#F2C14E', '#4ECDC4'], pair: 'ms', chrome: 'corner',
   script: `
 let px2 = 0, ball = { x: 0, y: 0, vx: 0, vy: 0, r: 7 }, bricks = [], score = 0, lives = 3, st = 'play';
 function reset() {
@@ -499,6 +502,7 @@ function reset() {
 }
 __init = reset; __rs = reset;
 __pd = function () { if (st !== 'play') reset(); };
+window.__stat = () => [['score', score], ['lives', lives]];
 function draw(t, dt) {
   ctx.fillStyle = '#0A0F14'; ctx.fillRect(0, 0, W, H);
   px2 = lerp(px2, P.moved ? cl(P.x, 50, W - 50) : W / 2, 0.25);
@@ -541,6 +545,7 @@ window.addEventListener('keydown', (e) => {
   if (dead && (k === ' ' || k === 'Enter')) reset();
 });
 __pd = function () { if (dead) reset(); };
+window.__stat = () => [['length', snake.length - 3], ['best', best]];
 function draw(t, dt) {
   const cols = Math.floor(W / S), rows = Math.floor(H / S);
   acc += dt;
@@ -732,7 +737,7 @@ function draw(t, dt) {
 }`,
 },
 {
-  n: 19, slug: 'starfield', title: 'Warp', blurb: 'Hold the pointer down and the field stretches. Everything in front of you gets faster with depth.',
+  n: 19, slug: 'starfield', title: 'Warp', blurb: 'Hold the pointer down and the field stretches. Depth becomes speed.',
   tags: ['canvas', 'space'], pal: ['#03040A', '#E7ECF5', '#A78BFA', '#F472B6'], pair: 'ms', chrome: 'corner',
   script: `
 let st = [], warp = 0;
@@ -741,6 +746,7 @@ __init = function () {
   for (let i = 0; i < 520; i++) st.push({ x: rnd(W * 2, -W * 0.5), y: rnd(H * 2, -H * 0.5), z: rnd(1) });
 };
 __rs = __init;
+window.__stat = () => [['warp', Math.round(warp * 100) + '%']];
 function draw(t, dt) {
   ctx.fillStyle = 'rgba(3,4,10,' + (0.28 + warp * 0.3) + ')'; ctx.fillRect(0, 0, W, H);
   const target = P.down ? 1 : 0.12;

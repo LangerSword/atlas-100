@@ -75,7 +75,7 @@
   "n": 5,
   "slug": "double-pendulum",
   "title": "Double Pendulum",
-  "blurb": "Two arms, four initial conditions, no hope of predicting the fifth second. Drag to throw it.",
+  "blurb": "Two arms, four starting conditions, no way to predict the fifth second.",
   "tags": [
    "canvas",
    "physics"
@@ -166,7 +166,7 @@
   "n": 10,
   "slug": "metronomes",
   "title": "Metronomes",
-  "blurb": "Twenty-four pendulums, phase-offset by a hair. They sync, then drift apart, then sync again.",
+  "blurb": "Twenty-four pendulums, offset by a hair. They sync, drift, then sync again.",
   "tags": [
    "canvas",
    "physics"
@@ -250,7 +250,7 @@
    "#F2C14E",
    "#4ECDC4"
   ],
-  "pair": "mono",
+  "pair": "ms",
   "chrome": "corner"
  },
  {
@@ -329,7 +329,7 @@
   "n": 19,
   "slug": "starfield",
   "title": "Warp",
-  "blurb": "Hold the pointer down and the field stretches. Everything in front of you gets faster with depth.",
+  "blurb": "Hold the pointer down and the field stretches. Depth becomes speed.",
   "tags": [
    "canvas",
    "space"
